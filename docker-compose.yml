@@ -1,0 +1,67 @@
+name: knowra
+
+x-api: &api
+  image: knowra-api
+  build:
+    context: .
+    dockerfile: docker/api.Dockerfile
+  environment:
+    ENVIRONMENT: production
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    DATABASE_URL: postgresql+psycopg://knowra:${KNOWRA_DB_PASSWORD:?Set KNOWRA_DB_PASSWORD in .env}@db:5432/knowra
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg18
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      KNOWRA_DB_PASSWORD: ${KNOWRA_DB_PASSWORD:?Set KNOWRA_DB_PASSWORD in .env}
+    volumes:
+      # PostgreSQL 18 images keep data in a versioned folder below this path.
+      - db-data:/var/lib/postgresql
+      - ./docker/setup-db.sql:/docker-entrypoint-initdb.d/setup-db.sql:ro
+    healthcheck:
+      # TCP, not the socket: the temporary server used during first setup has no TCP listener.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "knowra", "-d", "knowra"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *api
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3)
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  web:
+    image: knowra-web
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+
+  --color-ink: #16263f;
+  --color-muted: #52617a;
+  --color-line: #d5dce6;
+  --color-desk: #eef2f7;
+  --color-sheet: #ffffff;
+  --color-link: #1a56c4;
+  --color-danger: #b3261e;
+  --color-ok: #1c7a4a;
+
+  /* Reserved for passages that support an answer. Never decoration. */
+  --color-evidence: #ffe872;
+}
+
+@layer base {
+  body {
+    @apply bg-desk font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
