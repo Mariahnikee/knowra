@@ -13,10 +13,12 @@ from app.core.config import Settings, get_settings
 from app.core.database import build_engine
 from app.core.logging import configure_logging
 from app.core.storage import FileStorage
-from app.ingestion.chunking import chunk_document
+from app.embeddings.openai import build_embedder
+from app.embeddings.provider import EmbeddingError, EmbeddingProvider
+from app.ingestion.chunking import Chunk, chunk_document
 from app.ingestion.extract import extract
 from app.ingestion.queue import ClaimedJob, claim_job, complete_job, fail_job, retry_job_later
-from app.ingestion.types import ExtractionError
+from app.ingestion.types import ExtractionError, FailureCode
 
 # Named in full because __name__ is "__main__" when this runs as a program.
 logger = logging.getLogger("app.ingestion.worker")
@@ -25,7 +27,9 @@ IDLE_SECONDS = 1.0
 DATABASE_RETRY_SECONDS = 5.0
 
 
-def process_next(engine: Engine, storage: FileStorage, settings: Settings) -> bool:
+def process_next(
+    engine: Engine, storage: FileStorage, settings: Settings, embedder: EmbeddingProvider
+) -> bool:
     """Process one job. Returns False when the queue is empty."""
     with Session(engine, expire_on_commit=False) as session:
         job = claim_job(session)
@@ -33,18 +37,36 @@ def process_next(engine: Engine, storage: FileStorage, settings: Settings) -> bo
             return False
         logger.info("Processing document=%s attempt=%d", job.document_id, job.attempt)
         try:
-            _process(session, storage, settings, job)
+            _process(session, storage, settings, embedder, job)
         except ExtractionError as exc:
             logger.info("Document failed document=%s reason=%s", job.document_id, exc.code)
             fail_job(session, job, exc.code)
+        except EmbeddingError as exc:
+            logger.warning("Indexing failed document=%s reason=%s", job.document_id, exc)
+            if exc.temporary:
+                retry_job_later(session, job, FailureCode.INDEXING)
+            else:
+                fail_job(session, job, FailureCode.INDEXING)
         except Exception:
             logger.exception("Unexpected failure document=%s", job.document_id)
             session.rollback()
-            retry_job_later(session, job)
+            retry_job_later(session, job, FailureCode.INTERNAL)
     return True
 
 
-def _process(session: Session, storage: FileStorage, settings: Settings, job: ClaimedJob) -> None:
+def text_to_embed(filename: str, chunk: Chunk) -> str:
+    """Add the file name and heading, which often name a topic that the passage itself does not."""
+    title = filename.rpartition(".")[0] or filename
+    return "\n".join(part for part in (title, chunk.heading, chunk.text) if part)
+
+
+def _process(
+    session: Session,
+    storage: FileStorage,
+    settings: Settings,
+    embedder: EmbeddingProvider,
+    job: ClaimedJob,
+) -> None:
     path = storage.path(job.storage_key)
     if not path.is_file():
         raise FileNotFoundError(f"Stored file is missing key={job.storage_key}")
@@ -52,7 +74,8 @@ def _process(session: Session, storage: FileStorage, settings: Settings, job: Cl
     chunks = chunk_document(
         extracted, size=settings.chunk_size_tokens, overlap=settings.chunk_overlap_tokens
     )
-    if complete_job(session, job, extracted, chunks):
+    embeddings = embedder.embed([text_to_embed(job.filename, chunk) for chunk in chunks])
+    if complete_job(session, job, extracted, chunks, embeddings, embedder.model):
         logger.info("Document ready document=%s passages=%d", job.document_id, len(chunks))
     else:
         logger.info("Result discarded, job no longer held document=%s", job.document_id)
@@ -63,6 +86,7 @@ def main() -> None:
     configure_logging(settings.log_level)
     engine = build_engine(settings)
     storage = FileStorage(settings.storage_dir)
+    embedder = build_embedder(settings)
     stop = Event()
     for name in (signal.SIGINT, signal.SIGTERM):
         signal.signal(name, lambda *_: stop.set())
@@ -70,7 +94,7 @@ def main() -> None:
     logger.info("Worker started")
     while not stop.is_set():
         try:
-            if not process_next(engine, storage, settings):
+            if not process_next(engine, storage, settings, embedder):
                 stop.wait(IDLE_SECONDS)
         except SQLAlchemyError as exc:
             logger.warning("Database problem, trying again: %s", type(exc).__name__)

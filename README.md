@@ -4,14 +4,14 @@ Knowra is a document intelligence platform. You upload business documents, ask q
 answers tied to the exact passages that support them.
 
 > **Status: in development.** You can create private knowledge bases and upload PDF, DOCX and TXT
-> files, which are read and split into passages. Search and question answering are **not built yet**.
+> files, and search them by meaning. Written answers to questions are **not built yet**.
 
 | Stage | Scope | State |
 |---|---|---|
 | 1 | API, web app, PostgreSQL with pgvector, CI | Built |
 | 2 | Accounts, sessions, knowledge bases | Built |
 | 3 | Upload, text extraction, chunking, worker | Built |
-| 4 | Embeddings and vector search | Planned |
+| 4 | Embeddings and vector search | Built |
 | 5 | Grounded answers, citations, abstention, history | Planned |
 | 6 | Complete interface | Planned |
 | 7 | RAG evaluation | Planned |
@@ -77,6 +77,7 @@ Open http://localhost:5173. API documentation is at http://127.0.0.1:8000/api/do
 
 - [Architecture](docs/architecture.md)
 - [Document ingestion](docs/ingestion.md)
+- [Search](docs/retrieval.md)
 - [Database schema](docs/database.md)
 - [Testing](docs/testing.md)
 - [Guide for coding agents](AGENTS.md)

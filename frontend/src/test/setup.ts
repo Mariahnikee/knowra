@@ -9,6 +9,9 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+// jsdom has no layout, so there is nothing to scroll.
+Element.prototype.scrollIntoView = () => {}
+
 // jsdom has no modal dialogs, so stand in for the parts the app relies on.
 HTMLDialogElement.prototype.showModal = function () {
   this.open = true

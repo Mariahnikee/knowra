@@ -34,8 +34,18 @@ class Settings(BaseSettings):
     max_upload_bytes: int = Field(default=20 * 1024 * 1024, ge=1024)
 
     extraction_timeout_seconds: int = Field(default=120, ge=1, le=240)
-    chunk_size_tokens: int = Field(default=500, ge=50, le=8000)
+    chunk_size_tokens: int = Field(default=500, ge=50, le=7000)
     chunk_overlap_tokens: int = Field(default=75, ge=0)
+
+    # Left empty, the app runs but cannot index or search documents.
+    openai_api_key: SecretStr = SecretStr("")
+    # Any OpenAI "text-embedding-3" model. After changing it, run app.ingestion.reindex.
+    embedding_model: str = "text-embedding-3-small"
+
+    # Passages less similar to the question than this are treated as unrelated.
+    search_min_similarity: float = Field(default=0.2, ge=-1, le=1)
+    searches_per_minute: int = Field(default=30, ge=1)
+    searches_per_day: int = Field(default=500, ge=1)
 
     @model_validator(mode="after")
     def check_overlap(self) -> Self:

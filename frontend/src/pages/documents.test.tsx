@@ -85,8 +85,8 @@ test('status updates by itself while a document is processed', async () => {
     }),
   })
   renderApp('/knowledge-bases/k1')
-  expect(await screen.findByText('Reading the text…')).toBeInTheDocument()
-  expect(await screen.findByText('Text ready, 3 passages')).toBeInTheDocument()
+  expect(await screen.findByText('Reading and indexing…')).toBeInTheDocument()
+  expect(await screen.findByText('Ready to search, 3 passages')).toBeInTheDocument()
 })
 
 test('a failed document says why and can be tried again', async () => {
@@ -105,7 +105,7 @@ test('a failed document says why and can be tried again', async () => {
   renderApp('/knowledge-bases/k1')
   expect(await screen.findByText(/No text was found/)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Try policy.pdf again' }))
-  expect(await screen.findByText('Text ready, 1 passage')).toBeInTheDocument()
+  expect(await screen.findByText('Ready to search, 1 passage')).toBeInTheDocument()
 })
 
 test('deletes a document after confirmation', async () => {
@@ -146,7 +146,6 @@ test('document page shows passages with their pages, one screen at a time', asyn
       body: { total: 21, items: [passage(20)] },
     }),
   })
-  window.scrollTo = () => {}
   renderApp('/documents/d1')
   expect(await screen.findByText('Passage text 0')).toBeInTheDocument()
   expect(screen.getByText('Pages 1–2')).toBeInTheDocument()
@@ -170,4 +169,75 @@ test.each(['/documents/d1', '/knowledge-bases/k1'])('%s can be missing', async (
   await waitFor(() =>
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument(),
   )
+})
+
+test('search shows the best passages and opens one in its document', async () => {
+  const result = {
+    document_id: 'd1',
+    filename: 'policy.pdf',
+    position: 24,
+    page_start: 7,
+    page_end: 7,
+    heading: null,
+    text: 'Staff receive 24 days of leave.',
+    similarity: 0.61,
+  }
+  const passages = Array.from({ length: 10 }, (_, index) => ({
+    ...result,
+    token_count: 9,
+    position: 20 + index,
+    text: `Passage text ${20 + index}`,
+  }))
+  let asked = ''
+  const calls = fakeApi({
+    ...base,
+    [`GET ${DOCUMENTS}`]: () => ({ status: 200, body: [makeDocument()] }),
+    'POST /knowledge-bases/k1/search': ({ query = '' }) => {
+      asked = query
+      return { status: 200, body: { results: query.startsWith('zzz') ? [] : [result] } }
+    },
+    'GET /documents/d1': () => ({ status: 200, body: makeDocument({ passage_count: 30 }) }),
+    'GET /documents/d1/passages?offset=20&limit=20': () => ({
+      status: 200,
+      body: { total: 30, items: passages },
+    }),
+  })
+  renderApp('/knowledge-bases/k1')
+  const input = await screen.findByLabelText('Search these documents')
+
+  await userEvent.type(input, 'zzz{Enter}')
+  expect(await screen.findByText('Nothing in these documents matches “zzz”.')).toBeInTheDocument()
+
+  await userEvent.clear(input)
+  await userEvent.type(input, 'holiday{Enter}')
+  const link = await screen.findByRole('link', { name: 'policy.pdf, Page 7' })
+  expect(asked).toBe('holiday')
+  expect(calls.filter((call) => call.startsWith('POST'))).toHaveLength(2)
+
+  await userEvent.click(link)
+  const passage = (await screen.findByText('Passage text 24')).closest('li')
+  expect(passage).toHaveAttribute('aria-current', 'true')
+  expect(passage).toHaveFocus()
+})
+
+test('search explains an outage, and is hidden until a document is ready', async () => {
+  let items = [makeDocument()]
+  fakeApi({
+    ...base,
+    [`GET ${DOCUMENTS}`]: () => ({ status: 200, body: items }),
+    'POST /knowledge-bases/k1/search': () =>
+      failure(503, 'search_unavailable', 'Search is not available right now.'),
+    'DELETE /documents/d1': () => {
+      items = []
+      return { status: 204 }
+    },
+  })
+  renderApp('/knowledge-bases/k1')
+  await userEvent.type(await screen.findByLabelText('Search these documents'), 'leave{Enter}')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Search is not available right now.')
+
+  await userEvent.click(screen.getByRole('button', { name: 'Delete policy.pdf' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Delete document' }))
+  expect(await screen.findByText('No documents yet')).toBeInTheDocument()
+  expect(screen.queryByLabelText('Search these documents')).not.toBeInTheDocument()
 })

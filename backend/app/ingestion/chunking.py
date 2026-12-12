@@ -10,10 +10,8 @@ import re
 from bisect import bisect_right
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from functools import lru_cache
 
-import tiktoken
-
+from app.core.tokens import count_tokens
 from app.ingestion.types import ExtractedDocument
 
 CountTokens = Callable[[str], int]
@@ -36,17 +34,6 @@ class Chunk:
     page_start: int | None
     page_end: int | None
     heading: str | None
-
-
-@lru_cache
-def _encoding() -> tiktoken.Encoding:
-    return tiktoken.get_encoding("cl100k_base")
-
-
-def count_tokens(text: str) -> int:
-    """Count tokens as OpenAI's text-embedding-3 models do."""
-    # Documents may contain text that looks like a control token. It is still just text.
-    return len(_encoding().encode(text, disallowed_special=()))
 
 
 def _split(text: str, span: Span, pattern: re.Pattern[str]) -> Iterator[Span]:

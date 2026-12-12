@@ -1,7 +1,7 @@
 import logging
 import uuid
-from collections.abc import Callable
-from typing import Any
+from datetime import datetime, timedelta, tzinfo
+from typing import Any, Self
 
 import pytest
 from fastapi import FastAPI
@@ -9,52 +9,16 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
 from app.core.storage import FileStorage
-from app.ingestion import worker
+from app.ingestion import queue, worker
 from app.ingestion.chunking import chunk_document
 from app.ingestion.queue import claim_job, complete_job
 from app.ingestion.types import ExtractedDocument, Section
 from tests import samples
-from tests.integration.conftest import SignUp
+from tests.fakes import FakeEmbeddings
+from tests.integration.conftest import SignUp, Work, new_kb, upload, upload_ok
 
 pytestmark = pytest.mark.integration
-
-Work = Callable[[], int]
-
-
-@pytest.fixture
-def storage(integration_settings: Settings) -> FileStorage:
-    return FileStorage(integration_settings.storage_dir)
-
-
-@pytest.fixture
-def work(
-    app: FastAPI, engine: Engine, integration_settings: Settings, storage: FileStorage
-) -> Work:
-    """Run the real worker until nothing is due. Returns the number of jobs it took."""
-
-    def run() -> int:
-        jobs = 0
-        while worker.process_next(engine, storage, integration_settings):
-            jobs += 1
-        return jobs
-
-    return run
-
-
-def new_kb(client: TestClient, name: str = "Policies") -> str:
-    return str(client.post("/api/knowledge-bases", json={"name": name}).json()["id"])
-
-
-def upload(client: TestClient, kb_id: str, name: str, data: bytes) -> Any:
-    return client.post(f"/api/knowledge-bases/{kb_id}/documents", files={"file": (name, data)})
-
-
-def upload_ok(client: TestClient, kb_id: str, name: str, data: bytes) -> str:
-    response = upload(client, kb_id, name, data)
-    assert response.status_code == 201, response.text
-    return str(response.json()["id"])
 
 
 def document(client: TestClient, document_id: str) -> Any:
@@ -308,7 +272,8 @@ def test_late_results_are_discarded(sign_up: SignUp, engine: Engine) -> None:
     def finish(session: Session, job: Any, content: str) -> bool:
         extracted = ExtractedDocument([Section(content)])
         chunks = chunk_document(extracted, size=50, overlap=0, count=len)
-        return complete_job(session, job, extracted, chunks)
+        vectors = FakeEmbeddings().embed([chunk.text for chunk in chunks])
+        return complete_job(session, job, extracted, chunks, vectors, "fake")
 
     with Session(engine) as session:
         slow = claim_job(session)
@@ -323,6 +288,21 @@ def test_late_results_are_discarded(sign_up: SignUp, engine: Engine) -> None:
         job = claim_job(session)
         assert ada.delete(f"/api/documents/{doomed}").status_code == 204
         assert not finish(session, job, "for a deleted document")
+
+
+def test_a_worker_with_a_slow_clock_still_finds_jobs(
+    sign_up: SignUp, work: Work, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class SlowClock(datetime):
+        @classmethod
+        def now(cls, tz: tzinfo | None = None) -> Self:
+            return super().now(tz) - timedelta(minutes=5)
+
+    monkeypatch.setattr(queue, "datetime", SlowClock, raising=False)
+    ada = sign_up("Ada")
+    document_id = upload_ok(ada, new_kb(ada), "a.txt", b"Some text.")
+    assert work() == 1
+    assert document(ada, document_id)["status"] == "ready"
 
 
 def test_document_text_never_reaches_the_log(

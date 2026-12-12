@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
@@ -18,6 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
+from app.embeddings.provider import DIMENSIONS
 
 
 class DocumentStatus(StrEnum):
@@ -54,6 +56,8 @@ class Document(Base):
     failure_code: Mapped[str | None] = mapped_column(String(20))
     page_count: Mapped[int | None]
     chunk_count: Mapped[int | None]
+    # Vectors from different models cannot be compared, so searches check this.
+    embedding_model: Mapped[str | None] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -99,6 +103,7 @@ class Chunk(Base):
     heading: Mapped[str | None] = mapped_column(String(300))
     token_count: Mapped[int]
     text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list[float]] = mapped_column(Vector(DIMENSIONS), deferred=True)
 
 
 class IngestionJob(Base):

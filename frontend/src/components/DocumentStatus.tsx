@@ -7,7 +7,7 @@ export function DocumentStatus({ document }: { document: KnowledgeDocument }) {
     case 'queued':
       return <span className="text-muted">Waiting to be processed</span>
     case 'processing':
-      return <span className="text-link">Reading the text…</span>
+      return <span className="text-link">Reading and indexing…</span>
     case 'failed':
       return (
         <span className="text-danger">
@@ -17,7 +17,7 @@ export function DocumentStatus({ document }: { document: KnowledgeDocument }) {
     case 'ready':
       return (
         <span className="text-ok">
-          Text ready, {formatCount(document.passage_count ?? 0, 'passage')}
+          Ready to search, {formatCount(document.passage_count ?? 0, 'passage')}
         </span>
       )
   }

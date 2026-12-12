@@ -18,8 +18,10 @@ from app.core.middleware import (
 from app.core.storage import FileStorage
 from app.documents.router import UPLOAD_PATH
 from app.documents.router import router as documents_router
+from app.embeddings.openai import build_embedder
 from app.health.router import router as health_router
 from app.knowledge_bases.router import router as knowledge_bases_router
+from app.retrieval.router import router as retrieval_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -42,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.engine = engine
     app.state.settings = settings
+    app.state.embedder = build_embedder(settings)
     app.state.storage = FileStorage(settings.storage_dir)
 
     # The last one added runs first, so every response gets a request ID.
@@ -60,5 +63,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(auth_router)
     api.include_router(knowledge_bases_router)
     api.include_router(documents_router)
+    api.include_router(retrieval_router)
     app.include_router(api)
     return app

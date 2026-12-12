@@ -14,6 +14,7 @@ FAILURE_MESSAGES = {
     FailureCode.NOT_UTF8: "The text encoding is not supported. Save the file as UTF-8.",
     FailureCode.TOO_LONG: "This document is too long to process.",
     FailureCode.TOO_COMPLEX: "This file is too large or complex to process safely.",
+    FailureCode.INDEXING: "The search service is not available right now. Try again later.",
     FailureCode.INTERNAL: "Something went wrong while processing this file.",
 }
 

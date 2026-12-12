@@ -19,6 +19,7 @@ class FailureCode(StrEnum):
     NOT_UTF8 = "not_utf8"
     TOO_LONG = "too_long"
     TOO_COMPLEX = "too_complex"
+    INDEXING = "indexing"
     INTERNAL = "internal"
 
 

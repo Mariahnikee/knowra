@@ -91,9 +91,11 @@ jobs:
           yes 'Returns are accepted within 30 days of delivery.' | head -c 1500000 > policy.txt
           curl -fsS -b jar -F file=@policy.txt "$url"
           for _ in $(seq 60); do
-            status=$(curl -fsS -b jar "$url" | jq -r '.[0].status')
-            echo "$status"
-            case $status in ready) exit 0 ;; failed) exit 1 ;; esac
+            result=$(curl -fsS -b jar "$url" | jq -r '.[0] | "\(.status) \(.failure.code)"')
+            echo "$result"
+            # CI has no OpenAI key. Stopping at indexing proves that the file was stored, shared
+            # with the worker, read and split, and that a missing key is reported.
+            case $result in "failed indexing") exit 0 ;; failed*|ready*) exit 1 ;; esac
             sleep 2
           done
           exit 1

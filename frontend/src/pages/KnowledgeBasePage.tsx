@@ -12,6 +12,7 @@ import { Button } from '../components/Button'
 import { ConfirmDelete } from '../components/ConfirmDelete'
 import { DocumentStatus } from '../components/DocumentStatus'
 import { formatCount, formatDate, formatSize } from '../components/format'
+import { SearchPanel } from '../components/SearchPanel'
 import { LoadError } from '../components/LoadError'
 import { UploadArea } from '../components/UploadArea'
 import { NotFoundPage } from './NotFoundPage'
@@ -60,6 +61,12 @@ export function KnowledgeBasePage() {
       <div className="mt-8">
         <UploadArea kbId={kbId} />
       </div>
+
+      {documents.data?.some(({ status }) => status === 'ready') && (
+        <div className="mt-10">
+          <SearchPanel key={kbId} kbId={kbId} />
+        </div>
+      )}
 
       {documents.isPending && <p className="mt-10 text-muted">Loading documents…</p>}
       {documents.error && !documents.data && (

@@ -1,10 +1,8 @@
 # Document ingestion
 
 ```text
-Upload ─► validate ─► store file + queue job ─► worker: extract ─► clean ─► chunk ─► save
+Upload ─► validate ─► store file + queue job ─► worker: extract ─► clean ─► chunk ─► embed ─► save
 ```
-
-Embeddings will be added between "chunk" and "save" in the next stage.
 
 ## Upload
 
@@ -62,7 +60,11 @@ right page.
 A worker leases a job for 10 minutes. If the worker dies, another takes over when the lease ends.
 Results are saved only while the lease is held, so a late worker cannot overwrite newer results.
 
+All times in the queue come from the database clock, so workers whose own clocks differ still agree.
+
 - **Problems with the file**, such as a password or no text, fail at once with a clear reason.
+- **Indexing problems**: an outage or rate limit is retried. A missing or refused API key, or an
+  account with no credit, fails at once because waiting would not help.
 - **Unexpected errors** are tried three times, with a growing delay, and then reported.
 
 Users can start a failed document again. Document text is never written to the logs.

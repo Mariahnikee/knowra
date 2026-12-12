@@ -14,7 +14,7 @@ export function formatCount(count: number, noun: string) {
   return `${count.toLocaleString()} ${noun}${count === 1 ? '' : 's'}`
 }
 
-export function formatPages({ page_start, page_end }: Passage) {
+export function formatPages({ page_start, page_end }: Pick<Passage, 'page_start' | 'page_end'>) {
   if (page_start === null) return null
   return page_end === null || page_end === page_start
     ? `Page ${page_start}`

@@ -7,6 +7,7 @@ PostgreSQL 18 with pgvector. The schema changes only through the migrations in
 erDiagram
     users ||--o{ user_sessions : "has"
     users ||--o{ knowledge_bases : "owns"
+    users ||--o{ usage_events : "is limited by"
     knowledge_bases ||--o{ documents : "contains"
     documents ||--o{ document_sections : "has text in"
     documents ||--o{ chunks : "is split into"
@@ -47,6 +48,7 @@ erDiagram
         varchar failure_code
         int page_count
         int chunk_count
+        varchar embedding_model "model that made the vectors"
         timestamptz created_at
         timestamptz processed_at
     }
@@ -71,6 +73,13 @@ erDiagram
         varchar heading
         int token_count
         text text
+        vector embedding "1,536 dimensions"
+    }
+    usage_events {
+        bigint id PK
+        uuid user_id FK
+        varchar kind
+        timestamptz created_at
     }
     ingestion_jobs {
         uuid document_id PK, FK

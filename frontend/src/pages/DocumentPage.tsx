@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useCallback } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../api/client'
 import {
   PASSAGES_PER_PAGE,
@@ -72,7 +72,15 @@ export function DocumentPage() {
 }
 
 function Passages({ document }: { document: KnowledgeDocument }) {
-  const [offset, setOffset] = useState(0)
+  const [params, setParams] = useSearchParams()
+  // Counted from 1 in the address, for people who read or share it.
+  const requested = Number(params.get('passage'))
+  const target = Number.isInteger(requested) && requested > 0 ? requested - 1 : null
+  const offset = Math.floor((target ?? 0) / PASSAGES_PER_PAGE) * PASSAGES_PER_PAGE
+  const showTarget = useCallback((item: HTMLLIElement | null) => {
+    item?.focus({ preventScroll: true })
+    item?.scrollIntoView({ block: 'center' })
+  }, [])
   const { data, error, refetch, isFetching } = usePassages(document.id, offset)
 
   if (error && !data) {
@@ -82,8 +90,7 @@ function Passages({ document }: { document: KnowledgeDocument }) {
 
   const last = offset + data.items.length
   const move = (to: number) => {
-    setOffset(to)
-    window.scrollTo({ top: 0 })
+    setParams({ passage: String(to + 1) })
   }
   return (
     <section className="mt-10 max-w-3xl">
@@ -94,7 +101,11 @@ function Passages({ document }: { document: KnowledgeDocument }) {
       </p>
       <ol className="mt-5 border border-line bg-sheet">
         {data.items.map((passage) => (
-          <li key={passage.position} className="border-b border-line px-5 py-5 last:border-b-0 sm:px-7">
+          <li
+            key={passage.position}
+            {...(passage.position === target && { ref: showTarget, tabIndex: -1, 'aria-current': true })}
+            className="border-b border-line px-5 py-5 outline-none last:border-b-0 aria-[current=true]:shadow-[inset_4px_0_0_var(--color-link)] sm:px-7"
+          >
             <p className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
               <span className="wrap-anywhere">
                 {[formatPages(passage), passage.heading].filter(Boolean).join(', ') ||

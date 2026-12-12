@@ -24,7 +24,10 @@ every feature shares.
 | `app/knowledge_bases` | Knowledge bases and their ownership rules |
 | `app/documents` | Uploads, document records, passages |
 | `app/ingestion` | Text extraction, clean-up, chunking, job queue, worker |
-| Planned | `retrieval`, `generation`, `conversations` |
+| `app/embeddings` | Embedding interface and the OpenAI implementation |
+| `app/retrieval` | Vector search and its API |
+| `app/usage` | Limits for each user on paid actions |
+| Planned | `generation`, `conversations` |
 
 ## Decisions
 

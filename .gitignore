@@ -21,8 +21,8 @@ coverage/
 *.tsbuildinfo
 
 # Uploaded documents and local data
-storage/
-data/
+/storage/
+/data/
 
 # Editors and OS
 .vscode/
