@@ -2,18 +2,38 @@ export class ApiError extends Error {
   readonly status: number
   readonly code: string
   readonly requestId: string | null
+  /** Names of the submitted fields that were rejected, such as "email". */
+  readonly fields: readonly string[]
 
-  constructor(status: number, code: string, message: string, requestId: string | null) {
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    requestId: string | null,
+    fields: readonly string[] = [],
+  ) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.requestId = requestId
+    this.fields = fields
   }
 }
 
 interface ErrorBody {
-  error: { code: string; message: string; request_id: string | null }
+  error: {
+    code: string
+    message: string
+    request_id: string | null
+    details?: { field: string; message: string }[]
+  }
+}
+
+interface RequestOptions {
+  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  body?: unknown
+  signal?: AbortSignal
 }
 
 function isErrorBody(body: unknown): body is ErrorBody {
@@ -23,20 +43,31 @@ function isErrorBody(body: unknown): body is ErrorBody {
 }
 
 /** Call the Knowra API. Every failure, including a lost connection, rejects with ApiError. */
-export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { method = 'GET', body: payload, signal } = options
   let response: Response
   try {
-    response = await fetch(`/api${path}`, { credentials: 'same-origin', ...init })
+    response = await fetch(`/api${path}`, {
+      method,
+      signal,
+      credentials: 'same-origin',
+      ...(payload !== undefined && {
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+    })
   } catch (cause) {
-    if (init?.signal?.aborted) throw cause
+    if (signal?.aborted) throw cause
     throw new ApiError(0, 'network_error', 'Knowra could not be reached. Check your connection.', null)
   }
 
+  if (response.status === 204) return undefined as T
   const body: unknown = await response.json().catch(() => null)
   if (response.ok && body !== null) return body as T
   if (isErrorBody(body)) {
-    const { code, message, request_id } = body.error
-    throw new ApiError(response.status, code, message, request_id)
+    const { code, message, request_id, details = [] } = body.error
+    const fields = details.map(({ field }) => field.replace(/^body\./, ''))
+    throw new ApiError(response.status, code, message, request_id, fields)
   }
   throw new ApiError(
     response.status,

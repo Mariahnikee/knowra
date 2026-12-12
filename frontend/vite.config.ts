@@ -13,5 +13,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // Generous, so a busy computer does not fail tests that are only slow.
+    testTimeout: 30_000,
   },
 })

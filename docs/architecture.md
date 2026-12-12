@@ -7,7 +7,7 @@ Browser ──► React app ──► /api ──► FastAPI ──► PostgreSQ
 ```
 
 The browser uses one origin: Vite proxies `/api` in development and nginx does in Docker. This
-avoids CORS and lets the planned session cookie stay `SameSite`.
+avoids CORS and lets the session cookie stay `SameSite`.
 
 ## Backend
 
@@ -18,7 +18,9 @@ every feature shares.
 |---|---|
 | `app/core` | Settings, database sessions, error format, middleware |
 | `app/health` | Liveness and readiness checks |
-| Planned | `auth`, `knowledge_bases`, `documents`, `ingestion`, `retrieval`, `generation`, `conversations` |
+| `app/auth` | Accounts, passwords, sessions, login limits |
+| `app/knowledge_bases` | Knowledge bases and their ownership rules |
+| Planned | `documents`, `ingestion`, `retrieval`, `generation`, `conversations` |
 
 ## Decisions
 
@@ -37,6 +39,37 @@ report to the server log.
 
 **Request size is enforced twice.** nginx rejects large bodies first. The API also counts bytes as
 they arrive, because `Content-Length` can be missing or wrong.
+
+## Accounts and access
+
+**Passwords** are hashed with Argon2id. At most four are hashed at once in each API process, because
+every hash uses 64 MiB of memory. An unknown email takes as long to reject as a wrong password.
+
+**Sessions** are random 256-bit tokens in an `HttpOnly`, `SameSite=Lax` cookie. The database stores
+only a SHA-256 hash of each token. Unlike a signed token such as a JWT, a session stops working the
+moment the user logs out. Sessions last 14 days by default.
+
+**Cross-site requests** that change data are refused using the `Sec-Fetch-Site` or `Origin` header,
+in addition to the cookie's `SameSite` rule.
+
+**Attempt limits** live in PostgreSQL, so every API process shares them:
+
+| Action | Limit for each client address |
+|---|---|
+| Log in to one account | 5 failures in 15 minutes |
+| Log in to any account | 30 failures in 15 minutes |
+| Sign up | 10 attempts in an hour |
+
+**Ownership** is part of every query: repository functions require the owner's ID and filter by it in
+SQL. Someone else's item returns the same 404 as one that does not exist.
+
+### Known limits
+
+- Email addresses are not verified, and there is no password reset yet. Both need an email service.
+- Sign-up reveals whether an email already has an account. Hiding that also needs email.
+- Attackers who spread guesses over many addresses get five tries from each.
+- The client address is correct only when nginx is the first proxy. Behind another load balancer,
+  configure nginx to trust that balancer's address header, or all users will share one limit.
 
 ## Health checks
 

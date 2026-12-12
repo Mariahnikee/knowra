@@ -74,5 +74,14 @@ jobs:
         run: |
           curl -fsS http://127.0.0.1:8080/api/health/ready | grep '"status":"ready"'
           curl -fsS http://127.0.0.1:8080/ | grep '<title>Knowra</title>'
+      - name: Create an account and a knowledge base
+        run: |
+          api=http://127.0.0.1:8080/api
+          json='Content-Type: application/json'
+          curl -fsS -c jar -H "$json" "$api/auth/signup" \
+            -d '{"name":"CI","email":"ci@example.com","password":"ci throwaway password"}'
+          curl -fsS -b jar -H "$json" "$api/knowledge-bases" -d '{"name":"Smoke test"}'
+          curl -fsS -b jar "$api/knowledge-bases" | grep 'Smoke test'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$api/knowledge-bases")" = 401
       - if: failure()
         run: docker compose logs

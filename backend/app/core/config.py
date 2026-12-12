@@ -22,6 +22,18 @@ class Settings(BaseSettings):
 
     max_request_bytes: int = Field(default=1_048_576, ge=1024)
 
+    session_days: int = Field(default=14, ge=1, le=90)
+    # Defaults to on in production. Turn it off only to run production mode over local HTTP.
+    cookie_secure: bool | None = None
+
+    max_knowledge_bases_per_user: int = Field(default=100, ge=1)
+
+    @property
+    def session_cookie_secure(self) -> bool:
+        if self.cookie_secure is not None:
+            return self.cookie_secure
+        return self.environment == "production"
+
     @property
     def docs_enabled(self) -> bool:
         return self.environment != "production"

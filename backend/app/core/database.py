@@ -1,8 +1,9 @@
 """Database engine, declarative base and per-request sessions."""
 
 from collections.abc import Iterator
+from typing import Annotated
 
-from fastapi import Request
+from fastapi import Depends, Request
 from sqlalchemy import Engine, MetaData, create_engine
 from sqlalchemy.orm import DeclarativeBase, Session
 
@@ -34,3 +35,6 @@ def get_session(request: Request) -> Iterator[Session]:
     """Yield a session that rolls back anything the caller did not commit."""
     with Session(request.app.state.engine, expire_on_commit=False) as session:
         yield session
+
+
+SessionDep = Annotated[Session, Depends(get_session)]

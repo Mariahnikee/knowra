@@ -3,6 +3,7 @@
 import logging
 import time
 import uuid
+from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException
@@ -89,3 +90,38 @@ class BodySizeLimitMiddleware:
             return message
 
         await self.app(scope, limited_receive, send)
+
+
+class CrossSiteRequestMiddleware:
+    """Refuse state-changing browser requests that come from another site.
+
+    This backs up the SameSite cookie. Clients that are not browsers send neither header and
+    cannot be tricked into carrying someone else's cookie, so they are let through.
+    """
+
+    SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["method"] not in self.SAFE_METHODS:
+            headers = Headers(scope=scope)
+            if not self._is_same_origin(headers):
+                response = error_response(
+                    403,
+                    "This request came from another site.",
+                    code="cross_site_request",
+                    request_id=scope.get("state", {}).get("request_id"),
+                )
+                await response(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
+
+    @staticmethod
+    def _is_same_origin(headers: Headers) -> bool:
+        fetch_site = headers.get("sec-fetch-site")
+        if fetch_site is not None:
+            return fetch_site in {"same-origin", "none"}
+        origin = headers.get("origin")
+        return origin is None or urlsplit(origin).netloc == headers.get("host")

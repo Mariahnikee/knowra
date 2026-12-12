@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router'
+import { AccountNav } from './AccountNav'
 import { SystemStatus } from './SystemStatus'
 
 export function SiteLayout() {
@@ -11,11 +12,15 @@ export function SiteLayout() {
         Skip to content
       </a>
       <header className="border-b border-line bg-sheet">
-        <div className="mx-auto max-w-6xl px-5 py-4">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight">
+        <div className="mx-auto flex min-h-17 max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight"
+          >
             <img src="/favicon.svg" alt="" className="size-7" />
             Knowra
           </Link>
+          <AccountNav />
         </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 outline-none">

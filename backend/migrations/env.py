@@ -3,6 +3,7 @@
 from alembic import context
 from sqlalchemy import Connection
 
+import app.models  # noqa: F401  # registers every table
 from app.core.config import get_settings
 from app.core.database import Base, build_engine
 

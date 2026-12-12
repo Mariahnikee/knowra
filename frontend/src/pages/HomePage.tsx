@@ -12,7 +12,8 @@ export function HomePage() {
             answer. When your documents don’t cover something, it will say so.
           </p>
           <p className="mt-6 max-w-[34rem] border-t border-line pt-5">
-            Knowra is in development. Accounts and document uploads are not open yet.
+            Knowra is in development. You can create an account and set up knowledge bases now.
+            Document uploads and answers are not open yet.
           </p>
         </section>
         <SourceExample />

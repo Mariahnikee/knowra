@@ -5,12 +5,18 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
+from app.auth.router import router as auth_router
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
-from app.core.middleware import BodySizeLimitMiddleware, RequestContextMiddleware
+from app.core.middleware import (
+    BodySizeLimitMiddleware,
+    CrossSiteRequestMiddleware,
+    RequestContextMiddleware,
+)
 from app.health.router import router as health_router
+from app.knowledge_bases.router import router as knowledge_bases_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -32,13 +38,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/api/openapi.json" if settings.docs_enabled else None,
     )
     app.state.engine = engine
+    app.state.settings = settings
 
     # The last one added runs first, so every response gets a request ID.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
+    app.add_middleware(CrossSiteRequestMiddleware)
     app.add_middleware(RequestContextMiddleware)
     register_error_handlers(app)
 
     api = APIRouter(prefix="/api")
     api.include_router(health_router)
+    api.include_router(auth_router)
+    api.include_router(knowledge_bases_router)
     app.include_router(api)
     return app

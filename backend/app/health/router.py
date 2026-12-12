@@ -1,15 +1,14 @@
 """Liveness (the process is up) and readiness (its dependencies are usable) checks."""
 
 import logging
-from typing import Annotated, Literal
+from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
 
-from app.core.database import get_session
+from app.core.database import SessionDep
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/health", tags=["health"])
@@ -31,7 +30,7 @@ def live() -> Liveness:
 
 
 @router.get("/ready", responses={503: {"description": "A dependency is unavailable"}})
-def ready(session: Annotated[Session, Depends(get_session)]) -> Readiness:
+def ready(session: SessionDep) -> Readiness:
     try:
         # Runs a real vector operation, so a missing extension fails the check.
         distance = session.scalar(text("SELECT '[1,0]'::vector <=> '[1,0]'::vector"))

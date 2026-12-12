@@ -14,6 +14,16 @@ logger = logging.getLogger(__name__)
 REQUEST_ID_HEADER = "X-Request-ID"
 
 
+class ApiError(HTTPException):
+    """An expected failure with a stable code that clients can act on."""
+
+    def __init__(
+        self, status: int, code: str, message: str, headers: dict[str, str] | None = None
+    ) -> None:
+        super().__init__(status, message, headers)
+        self.code = code
+
+
 def error_response(
     status: int,
     message: str,
@@ -45,6 +55,7 @@ def _handle_http_error(request: Request, exc: Exception) -> JSONResponse:
     return error_response(
         exc.status_code,
         str(exc.detail),
+        code=exc.code if isinstance(exc, ApiError) else None,
         request_id=_request_id(request),
         headers=dict(exc.headers) if exc.headers else None,
     )

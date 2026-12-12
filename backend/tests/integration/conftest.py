@@ -2,17 +2,22 @@
 
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Protocol
 
 import pytest
 from alembic import command
 from alembic.config import Config
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy import Engine, make_url
+from sqlalchemy import Engine, make_url, text
 
 from app.core.config import REPO_ROOT, Settings
 from app.core.database import build_engine
+from app.main import create_app
 
+PASSWORD = "correct horse battery"
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 
 
@@ -41,3 +46,39 @@ def engine(integration_settings: Settings) -> Iterator[Engine]:
         command.upgrade(config, "head")
     yield test_engine
     test_engine.dispose()
+
+
+class SignUp(Protocol):
+    def __call__(self, name: str) -> TestClient: ...
+
+
+@pytest.fixture
+def app(engine: Engine, integration_settings: Settings) -> Iterator[FastAPI]:
+    """The application with empty tables."""
+    with engine.begin() as connection:
+        connection.execute(text("TRUNCATE users, auth_attempts CASCADE"))
+    application = create_app(integration_settings)
+    yield application
+    application.state.engine.dispose()
+
+
+@pytest.fixture
+def anonymous(app: FastAPI) -> TestClient:
+    return TestClient(app)
+
+
+@pytest.fixture
+def sign_up(app: FastAPI) -> SignUp:
+    """Create an account and return a client logged in to it, with its own cookies."""
+
+    def create(name: str) -> TestClient:
+        client = TestClient(app)
+        response = client.post("/api/auth/signup", json=account(name))
+        assert response.status_code == 201, response.text
+        return client
+
+    return create
+
+
+def account(name: str) -> dict[str, str]:
+    return {"name": name, "email": f"{name.lower()}@example.com", "password": PASSWORD}
