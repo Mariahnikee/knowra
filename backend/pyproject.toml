@@ -11,7 +11,11 @@ dependencies = [
   "pgvector>=0.3.6",
   "psycopg[binary]>=3.2",
   "pydantic-settings>=2.7",
+  "pypdfium2>=4.30",
+  "python-docx>=1.1",
+  "python-multipart>=0.0.20",
   "sqlalchemy>=2.0.36",
+  "tiktoken>=0.8",
   "uvicorn>=0.34",
 ]
 
@@ -20,6 +24,7 @@ dev = [
   "httpx2>=2.0",
   "mypy>=1.14",
   "pytest>=8.3",
+  "reportlab>=4.2",
   "ruff>=0.9",
 ]
 
@@ -49,3 +54,7 @@ python_version = "3.12"
 strict = true
 files = ["app", "tests", "migrations"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*", "reportlab.*"]
+ignore_missing_imports = true

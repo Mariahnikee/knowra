@@ -27,6 +27,8 @@ def build_engine(settings: Settings) -> Engine:
     return create_engine(
         settings.database_url.get_secret_value(),
         pool_pre_ping=True,
+        # Otherwise a failed insert would write document text to the log.
+        hide_parameters=True,
         connect_args={"connect_timeout": settings.database_connect_timeout_seconds},
     )
 

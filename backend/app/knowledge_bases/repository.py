@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
+from app.documents.models import Document
 from app.knowledge_bases.models import KnowledgeBase
 
 
@@ -28,10 +29,19 @@ def get_owned(session: Session, owner_id: uuid.UUID, kb_id: uuid.UUID) -> Knowle
     )
 
 
-def delete_owned(session: Session, owner_id: uuid.UUID, kb_id: uuid.UUID) -> bool:
-    deleted = session.scalar(
-        delete(KnowledgeBase)
-        .where(KnowledgeBase.id == kb_id, KnowledgeBase.owner_id == owner_id)
-        .returning(KnowledgeBase.id)
-    )
-    return deleted is not None
+def delete_owned(session: Session, owner_id: uuid.UUID, kb_id: uuid.UUID) -> Sequence[str] | None:
+    """Delete a knowledge base and its documents.
+
+    Returns the storage keys of the files to remove after committing, or None if not found.
+    """
+    owned = (KnowledgeBase.id == kb_id, KnowledgeBase.owner_id == owner_id)
+    # The lock makes uploads in progress wait, so none can be missed here.
+    if session.scalar(select(KnowledgeBase.id).where(*owned).with_for_update()) is None:
+        return None
+    keys = session.scalars(
+        select(Document.storage_key).where(
+            Document.knowledge_base_id == kb_id, Document.owner_id == owner_id
+        )
+    ).all()
+    session.execute(delete(KnowledgeBase).where(*owned))
+    return keys

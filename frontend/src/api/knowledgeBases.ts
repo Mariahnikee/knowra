@@ -23,6 +23,13 @@ export function useKnowledgeBases() {
   })
 }
 
+export function useKnowledgeBase(id: string) {
+  return useQuery({
+    queryKey: [...KNOWLEDGE_BASES, id],
+    queryFn: ({ signal }) => apiRequest<KnowledgeBase>(`/knowledge-bases/${id}`, { signal }),
+  })
+}
+
 /** Create a knowledge base, or change an existing one when given its ID. */
 export function useSaveKnowledgeBase(id?: string) {
   const client = useQueryClient()

@@ -1,15 +1,16 @@
 """ASGI middleware for request IDs, access logs, security headers and body size limits."""
 
 import logging
+import re
 import time
 import uuid
+from collections.abc import Sequence
 from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers, MutableHeaders
-from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.core.errors import REQUEST_ID_HEADER, error_response
+from app.core.errors import REQUEST_ID_HEADER, ApiError, error_response
 
 logger = logging.getLogger("app.access")
 
@@ -62,19 +63,31 @@ class RequestContextMiddleware:
 class BodySizeLimitMiddleware:
     """Reject oversized bodies, whether the size is declared or only found while streaming."""
 
-    def __init__(self, app: ASGIApp, max_bytes: int) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        max_bytes: int,
+        overrides: Sequence[tuple[re.Pattern[str], int]] = (),
+    ) -> None:
         self.app = app
         self.max_bytes = max_bytes
+        self.overrides = overrides
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
 
+        max_bytes = next(
+            (limit for path, limit in self.overrides if path.fullmatch(scope["path"])),
+            self.max_bytes,
+        )
         declared = Headers(scope=scope).get("content-length", "")
-        if declared.isdigit() and int(declared) > self.max_bytes:
+        if declared.isdigit() and int(declared) > max_bytes:
             request_id = scope.get("state", {}).get("request_id")
-            response = error_response(413, TOO_LARGE_MESSAGE, request_id=request_id)
+            response = error_response(
+                413, TOO_LARGE_MESSAGE, code="request_too_large", request_id=request_id
+            )
             await response(scope, receive, send)
             return
 
@@ -85,8 +98,8 @@ class BodySizeLimitMiddleware:
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
-                if received > self.max_bytes:
-                    raise HTTPException(413, TOO_LARGE_MESSAGE)
+                if received > max_bytes:
+                    raise ApiError(413, "request_too_large", TOO_LARGE_MESSAGE)
             return message
 
         await self.app(scope, limited_receive, send)

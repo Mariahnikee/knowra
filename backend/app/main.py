@@ -15,6 +15,9 @@ from app.core.middleware import (
     CrossSiteRequestMiddleware,
     RequestContextMiddleware,
 )
+from app.core.storage import FileStorage
+from app.documents.router import UPLOAD_PATH
+from app.documents.router import router as documents_router
 from app.health.router import router as health_router
 from app.knowledge_bases.router import router as knowledge_bases_router
 
@@ -39,9 +42,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.engine = engine
     app.state.settings = settings
+    app.state.storage = FileStorage(settings.storage_dir)
 
     # The last one added runs first, so every response gets a request ID.
-    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
+    app.add_middleware(
+        BodySizeLimitMiddleware,
+        max_bytes=settings.max_request_bytes,
+        # Form encoding adds a little to the size of the file itself.
+        overrides=[(UPLOAD_PATH, settings.max_upload_bytes + 16 * 1024)],
+    )
     app.add_middleware(CrossSiteRequestMiddleware)
     app.add_middleware(RequestContextMiddleware)
     register_error_handlers(app)
@@ -50,5 +59,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(health_router)
     api.include_router(auth_router)
     api.include_router(knowledge_bases_router)
+    api.include_router(documents_router)
     app.include_router(api)
     return app

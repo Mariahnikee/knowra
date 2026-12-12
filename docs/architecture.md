@@ -3,7 +3,9 @@
 This describes what exists now. Planned parts are marked as planned.
 
 ```text
-Browser ──► React app ──► /api ──► FastAPI ──► PostgreSQL + pgvector
+Browser ──► React app ──► /api ──► FastAPI ──► PostgreSQL + pgvector ◄── Worker
+                                      │                                   │
+                                      └────────► Private files ◄──────────┘
 ```
 
 The browser uses one origin: Vite proxies `/api` in development and nginx does in Docker. This
@@ -20,12 +22,14 @@ every feature shares.
 | `app/health` | Liveness and readiness checks |
 | `app/auth` | Accounts, passwords, sessions, login limits |
 | `app/knowledge_bases` | Knowledge bases and their ownership rules |
-| Planned | `documents`, `ingestion`, `retrieval`, `generation`, `conversations` |
+| `app/documents` | Uploads, document records, passages |
+| `app/ingestion` | Text extraction, clean-up, chunking, job queue, worker |
+| Planned | `retrieval`, `generation`, `conversations` |
 
 ## Decisions
 
-**Synchronous SQLAlchemy.** FastAPI runs these routes in a thread pool. The planned ingestion worker
-is CPU and I/O bound batch work, so both can share one simple database layer.
+**Synchronous SQLAlchemy.** FastAPI runs these routes in a thread pool. The ingestion worker is
+batch work, so both share one simple database layer.
 
 **The application is not a database administrator.** Enabling pgvector needs a superuser, so
 `docker/setup-db.sql` does it once. The application role owns only its own databases.
@@ -36,6 +40,9 @@ schema.
 **One error format.** Every failure returns `{"error": {"code", "message", "request_id"}}`. Messages
 never include rejected input, connection details or stack traces. The request ID links a user's
 report to the server log.
+
+**Jobs are queued in PostgreSQL.** A document and its job are saved in one transaction, so neither
+can exist without the other, and there is no extra service to run.
 
 **Request size is enforced twice.** nginx rejects large bodies first. The API also counts bytes as
 they arrive, because `Content-Length` can be missing or wrong.

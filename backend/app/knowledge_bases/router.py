@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.auth.dependencies import CurrentUser, SettingsDep
 from app.core.database import SessionDep
 from app.core.errors import ApiError
+from app.core.storage import StorageDep
 from app.knowledge_bases import repository
 from app.knowledge_bases.models import KnowledgeBase
 from app.knowledge_bases.schemas import (
@@ -76,7 +77,12 @@ def update_knowledge_base(
 
 
 @router.delete("/{kb_id}", status_code=204)
-def delete_knowledge_base(kb_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> None:
-    if not repository.delete_owned(session, user.id, kb_id):
+def delete_knowledge_base(
+    kb_id: uuid.UUID, user: CurrentUser, session: SessionDep, storage: StorageDep
+) -> None:
+    keys = repository.delete_owned(session, user.id, kb_id)
+    if keys is None:
         raise _not_found()
     session.commit()
+    for key in keys:
+        storage.delete(key)

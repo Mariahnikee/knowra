@@ -32,7 +32,10 @@ interface ErrorBody {
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  /** Sent as JSON. */
   body?: unknown
+  /** Sent as a form, for file uploads. */
+  form?: FormData
   signal?: AbortSignal
 }
 
@@ -44,13 +47,15 @@ function isErrorBody(body: unknown): body is ErrorBody {
 
 /** Call the Knowra API. Every failure, including a lost connection, rejects with ApiError. */
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', body: payload, signal } = options
+  const { method = 'GET', body: payload, form, signal } = options
   let response: Response
   try {
     response = await fetch(`/api${path}`, {
       method,
       signal,
       credentials: 'same-origin',
+      // The browser sets the Content-Type of a form itself.
+      ...(form && { body: form }),
       ...(payload !== undefined && {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

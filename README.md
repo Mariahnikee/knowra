@@ -3,14 +3,14 @@
 Knowra is a document intelligence platform. You upload business documents, ask questions, and get
 answers tied to the exact passages that support them.
 
-> **Status: in development.** You can create an account and manage private knowledge bases. Document
-> upload, search and question answering are **not built yet**.
+> **Status: in development.** You can create private knowledge bases and upload PDF, DOCX and TXT
+> files, which are read and split into passages. Search and question answering are **not built yet**.
 
 | Stage | Scope | State |
 |---|---|---|
 | 1 | API, web app, PostgreSQL with pgvector, CI | Built |
 | 2 | Accounts, sessions, knowledge bases | Built |
-| 3 | Upload, text extraction, chunking, worker | Planned |
+| 3 | Upload, text extraction, chunking, worker | Built |
 | 4 | Embeddings and vector search | Planned |
 | 5 | Grounded answers, citations, abstention, history | Planned |
 | 6 | Complete interface | Planned |
@@ -56,7 +56,14 @@ uv run alembic upgrade head
 uv run uvicorn app.main:create_app --factory --reload --no-access-log
 ```
 
-**3. Start the web app** in a second terminal:
+**3. Start the worker** in a second terminal. It processes uploaded documents:
+
+```sh
+cd backend
+uv run python -m app.ingestion.worker
+```
+
+**4. Start the web app** in a third terminal:
 
 ```sh
 cd frontend
@@ -69,6 +76,7 @@ Open http://localhost:5173. API documentation is at http://127.0.0.1:8000/api/do
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Document ingestion](docs/ingestion.md)
 - [Database schema](docs/database.md)
 - [Testing](docs/testing.md)
 - [Guide for coding agents](AGENTS.md)

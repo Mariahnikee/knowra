@@ -38,8 +38,22 @@ services:
       db:
         condition: service_healthy
 
+  worker:
+    <<: *api
+    command: ["python", "-m", "app.ingestion.worker"]
+    volumes:
+      - uploads:/srv/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # Enough for an extraction to finish before the container is stopped.
+    stop_grace_period: 30s
+    restart: unless-stopped
+
   api:
     <<: *api
+    volumes:
+      - uploads:/srv/storage
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -69,3 +83,4 @@ services:
 
 volumes:
   db-data:
+  uploads:

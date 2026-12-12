@@ -12,6 +12,12 @@ export function failure(status: number, code: string, message: string, fields: s
 
 export const notAuthenticated = failure(401, 'not_authenticated', 'Please log in to continue.')
 
+/** A form arrives as the names of its files. */
+function readBody(body: BodyInit | null | undefined): Record<string, string> {
+  if (body instanceof FormData) return { file: (body.get('file') as File).name }
+  return body ? JSON.parse(String(body)) : {}
+}
+
 /** Replace fetch with handlers keyed by "METHOD /path". An unexpected request fails the test. */
 export function fakeApi(handlers: Record<string, Handler>) {
   const all: Record<string, Handler> = {
@@ -25,7 +31,7 @@ export function fakeApi(handlers: Record<string, Handler>) {
     calls.push(key)
     const handler = all[key]
     if (!handler) throw new Error(`Unexpected request: ${key}`)
-    const { status, body } = handler(init.body ? JSON.parse(String(init.body)) : {})
+    const { status, body } = handler(readBody(init.body))
     return Promise.resolve(
       status === 204 ? new Response(null, { status }) : Response.json(body, { status }),
     )

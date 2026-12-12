@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { ApiError } from '../api/client'
+import {
+  PASSAGES_PER_PAGE,
+  useDocument,
+  usePassages,
+  useRetryDocument,
+  type KnowledgeDocument,
+} from '../api/documents'
+import { Button, buttonClass } from '../components/Button'
+import { DocumentStatus } from '../components/DocumentStatus'
+import { formatCount, formatDate, formatPages, formatSize } from '../components/format'
+import { LoadError } from '../components/LoadError'
+import { NotFoundPage } from './NotFoundPage'
+
+export function DocumentPage() {
+  const { documentId = '' } = useParams()
+  const { data: document, error, refetch, isFetching } = useDocument(documentId)
+  const retry = useRetryDocument(documentId)
+
+  if (error instanceof ApiError && (error.status === 404 || error.status === 422)) {
+    return <NotFoundPage />
+  }
+  if (error && !document) {
+    return <LoadError error={error} onRetry={() => void refetch()} retrying={isFetching} />
+  }
+  if (!document) return <p className="py-16 text-muted">Loading…</p>
+
+  return (
+    <article className="py-10 sm:py-14">
+      <title>{`${document.filename} | Knowra`}</title>
+      <Link
+        to={`/knowledge-bases/${document.knowledge_base_id}`}
+        className="inline-block py-2 font-semibold text-link underline underline-offset-4"
+      >
+        Back to the knowledge base
+      </Link>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+        <div className="min-w-0 flex-[1_1_24rem]">
+          <h1 className="text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl">
+            {document.filename}
+          </h1>
+          <p role="status" className="mt-3">
+            <DocumentStatus document={document} />
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            {formatSize(document.size_bytes)}
+            {document.page_count !== null && `, ${formatCount(document.page_count, 'page')}`}, added{' '}
+            {formatDate(document.created_at)}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {document.status === 'failed' && (
+            <Button disabled={retry.isPending} onClick={() => retry.mutate()}>
+              {retry.isPending ? 'Trying…' : 'Try again'}
+            </Button>
+          )}
+          <a href={`/api/documents/${document.id}/file`} download className={buttonClass('secondary')}>
+            Download original
+          </a>
+        </div>
+      </div>
+      {retry.error && (
+        <p role="alert" className="mt-3 text-danger">
+          {retry.error.message}
+        </p>
+      )}
+      {document.status === 'ready' && <Passages document={document} />}
+    </article>
+  )
+}
+
+function Passages({ document }: { document: KnowledgeDocument }) {
+  const [offset, setOffset] = useState(0)
+  const { data, error, refetch, isFetching } = usePassages(document.id, offset)
+
+  if (error && !data) {
+    return <LoadError error={error} onRetry={() => void refetch()} retrying={isFetching} />
+  }
+  if (!data) return <p className="mt-10 text-muted">Loading passages…</p>
+
+  const last = offset + data.items.length
+  const move = (to: number) => {
+    setOffset(to)
+    window.scrollTo({ top: 0 })
+  }
+  return (
+    <section className="mt-10 max-w-3xl">
+      <h2 className="text-xl font-bold">Passages</h2>
+      <p className="mt-1 text-muted">
+        Knowra splits a document into passages so it can find the right one. Neighbouring passages
+        can repeat a sentence or two.
+      </p>
+      <ol className="mt-5 border border-line bg-sheet">
+        {data.items.map((passage) => (
+          <li key={passage.position} className="border-b border-line px-5 py-5 last:border-b-0 sm:px-7">
+            <p className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
+              <span className="wrap-anywhere">
+                {[formatPages(passage), passage.heading].filter(Boolean).join(', ') ||
+                  `Passage ${passage.position + 1}`}
+              </span>
+              <span>{formatCount(passage.token_count, 'token')}</span>
+            </p>
+            <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere">{passage.text}</p>
+          </li>
+        ))}
+      </ol>
+      {data.total > PASSAGES_PER_PAGE && (
+        <nav aria-label="Passages" className="mt-5 flex flex-wrap items-center gap-4">
+          <Button
+            variant="secondary"
+            disabled={offset === 0}
+            onClick={() => move(offset - PASSAGES_PER_PAGE)}
+          >
+            Previous
+          </Button>
+          <span>
+            {offset + 1}–{last} of {data.total}
+          </span>
+          <Button variant="secondary" disabled={last >= data.total} onClick={() => move(last)}>
+            Next
+          </Button>
+        </nav>
+      )}
+    </section>
+  )
+}

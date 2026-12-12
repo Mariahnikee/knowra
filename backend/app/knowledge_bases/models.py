@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Index, String, func
+from sqlalchemy import DateTime, ForeignKey, Index, String, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -22,4 +22,6 @@ class KnowledgeBase(Base):
     # Also serves lookups by owner, because owner_id is its first column.
     __table_args__ = (
         Index("uq_knowledge_bases_owner_id_lower_name", owner_id, func.lower(name), unique=True),
+        # Lets documents reference the owner too, so the two can never disagree.
+        UniqueConstraint("id", "owner_id"),
     )

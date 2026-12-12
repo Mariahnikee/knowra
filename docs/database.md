@@ -7,6 +7,10 @@ PostgreSQL 18 with pgvector. The schema changes only through the migrations in
 erDiagram
     users ||--o{ user_sessions : "has"
     users ||--o{ knowledge_bases : "owns"
+    knowledge_bases ||--o{ documents : "contains"
+    documents ||--o{ document_sections : "has text in"
+    documents ||--o{ chunks : "is split into"
+    documents ||--o| ingestion_jobs : "waits in"
 
     users {
         uuid id PK
@@ -30,6 +34,50 @@ erDiagram
         timestamptz created_at
         timestamptz updated_at
     }
+    documents {
+        uuid id PK
+        uuid knowledge_base_id FK
+        uuid owner_id FK
+        varchar filename "for display only"
+        varchar file_type
+        bigint size_bytes
+        bytea sha256 "unique in a knowledge base"
+        varchar storage_key UK "random file name on disk"
+        varchar status "queued, processing, ready or failed"
+        varchar failure_code
+        int page_count
+        int chunk_count
+        timestamptz created_at
+        timestamptz processed_at
+    }
+    document_sections {
+        uuid document_id PK, FK
+        int position PK
+        int start_offset
+        int page "PDF only"
+        varchar heading "DOCX only"
+        text text
+    }
+    chunks {
+        uuid id PK
+        uuid document_id FK
+        uuid knowledge_base_id FK
+        uuid owner_id FK
+        int position
+        int start_offset
+        int end_offset
+        int page_start
+        int page_end
+        varchar heading
+        int token_count
+        text text
+    }
+    ingestion_jobs {
+        uuid document_id PK, FK
+        int attempts
+        timestamptz available_at "or when the lease ends"
+        uuid lease_id
+    }
     auth_attempts {
         bigint id PK
         varchar kind "login or signup"
@@ -39,6 +87,11 @@ erDiagram
     }
 ```
 
-- Deleting a user deletes their sessions and knowledge bases.
+- Deleting a user deletes their sessions and knowledge bases. Deleting a knowledge base deletes its
+  documents and passages. The API also removes the stored files.
+- `documents` and `chunks` repeat `owner_id` so that searches can filter by owner in one table.
+  Composite foreign keys make the database refuse a row whose owner differs from its parent's.
+- Offsets count characters in the document's full text, which is its sections joined by a blank
+  line. Each chunk's text is exactly that range, so any quote can be traced to its page.
 - `auth_attempts` has no link to `users`, because attempts can name accounts that do not exist. Rows
   older than an hour are removed as new attempts arrive.

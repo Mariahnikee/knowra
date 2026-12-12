@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { ApiError } from '../api/client'
 import {
   useDeleteKnowledgeBase,
@@ -7,8 +8,10 @@ import {
   type KnowledgeBase,
 } from '../api/knowledgeBases'
 import { Button } from '../components/Button'
+import { ConfirmDelete } from '../components/ConfirmDelete'
 import { Dialog } from '../components/Dialog'
 import { Field } from '../components/Field'
+import { formatDate } from '../components/format'
 import { FormError } from '../components/FormError'
 import { LoadError } from '../components/LoadError'
 
@@ -16,8 +19,6 @@ type OpenDialog =
   | { kind: 'create' }
   | { kind: 'edit'; item: KnowledgeBase }
   | { kind: 'delete'; item: KnowledgeBase }
-
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 
 export function KnowledgeBasesPage() {
   const { data: items, isPending, error, refetch, isFetching } = useKnowledgeBases()
@@ -48,8 +49,7 @@ export function KnowledgeBasesPage() {
         <div className="mt-10 border border-line bg-sheet px-6 py-12 sm:px-10">
           <h2 className="text-xl font-bold">You have no knowledge bases yet</h2>
           <p className="mt-2 max-w-[34rem] text-muted">
-            Create one now to set up how you want to organise your work. You’ll be able to add
-            documents when uploads open.
+            Create one, then add PDF, Word or text files to it.
           </p>
         </div>
       )}
@@ -61,10 +61,14 @@ export function KnowledgeBasesPage() {
               className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-5 py-5 sm:px-7"
             >
               <div className="min-w-0 flex-[1_1_20rem]">
-                <h2 className="text-lg font-bold wrap-anywhere">{item.name}</h2>
+                <h2 className="text-lg font-bold wrap-anywhere">
+                  <Link to={`/knowledge-bases/${item.id}`} className="inline-block py-1 hover:text-link hover:underline">
+                    {item.name}
+                  </Link>
+                </h2>
                 {item.description && <p className="mt-1 wrap-anywhere">{item.description}</p>}
                 <p className="mt-1.5 text-sm text-muted">
-                  Created {dateFormat.format(new Date(item.created_at))}
+                  Created {formatDate(item.created_at)}
                 </p>
               </div>
               <div className="-ml-2 flex gap-2 sm:ml-0">
@@ -168,21 +172,14 @@ interface DeleteDialogProps {
 function DeleteDialog({ item, onClose, onDeleted }: DeleteDialogProps) {
   const remove = useDeleteKnowledgeBase(item.id)
   return (
-    <Dialog title={`Delete “${item.name}”?`} onClose={onClose}>
-      <p className="mt-3 mb-6 text-muted">This can’t be undone.</p>
-      <FormError error={remove.error} />
-      <div className="mt-6 flex flex-wrap justify-end gap-3">
-        <Button variant="secondary" onClick={onClose}>
-          Cancel
-        </Button>
-        <Button
-          variant="danger"
-          disabled={remove.isPending}
-          onClick={() => remove.mutate(undefined, { onSuccess: onDeleted })}
-        >
-          {remove.isPending ? 'Deleting…' : 'Delete knowledge base'}
-        </Button>
-      </div>
-    </Dialog>
+    <ConfirmDelete
+      name={item.name}
+      warning="Every document in it is deleted too. This can’t be undone."
+      action="Delete knowledge base"
+      error={remove.error}
+      pending={remove.isPending}
+      onConfirm={() => remove.mutate(undefined, { onSuccess: onDeleted })}
+      onClose={onClose}
+    />
   )
 }
