@@ -13,8 +13,8 @@ from app.core.config import Settings, get_settings
 from app.core.database import build_engine
 from app.core.logging import configure_logging
 from app.core.storage import FileStorage
-from app.embeddings.openai import build_embedder
-from app.embeddings.provider import EmbeddingError, EmbeddingProvider
+from app.embeddings.factory import build_embedder
+from app.embeddings.provider import EmbeddingError, EmbeddingProvider, Passage
 from app.ingestion.chunking import Chunk, chunk_document
 from app.ingestion.extract import extract
 from app.ingestion.queue import ClaimedJob, claim_job, complete_job, fail_job, retry_job_later
@@ -54,10 +54,9 @@ def process_next(
     return True
 
 
-def text_to_embed(filename: str, chunk: Chunk) -> str:
-    """Add the file name and heading, which often name a topic that the passage itself does not."""
+def passage_to_embed(filename: str, chunk: Chunk) -> Passage:
     title = filename.rpartition(".")[0] or filename
-    return "\n".join(part for part in (title, chunk.heading, chunk.text) if part)
+    return Passage(f"{title}, {chunk.heading}" if chunk.heading else title, chunk.text)
 
 
 def _process(
@@ -74,7 +73,9 @@ def _process(
     chunks = chunk_document(
         extracted, size=settings.chunk_size_tokens, overlap=settings.chunk_overlap_tokens
     )
-    embeddings = embedder.embed([text_to_embed(job.filename, chunk) for chunk in chunks])
+    embeddings = embedder.embed_documents(
+        [passage_to_embed(job.filename, chunk) for chunk in chunks]
+    )
     if complete_job(session, job, extracted, chunks, embeddings, embedder.model):
         logger.info("Document ready document=%s passages=%d", job.document_id, len(chunks))
     else:

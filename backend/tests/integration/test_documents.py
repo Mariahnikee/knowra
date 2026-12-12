@@ -10,6 +10,7 @@ from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
 from app.core.storage import FileStorage
+from app.embeddings.provider import Passage
 from app.ingestion import queue, worker
 from app.ingestion.chunking import chunk_document
 from app.ingestion.queue import claim_job, complete_job
@@ -272,7 +273,7 @@ def test_late_results_are_discarded(sign_up: SignUp, engine: Engine) -> None:
     def finish(session: Session, job: Any, content: str) -> bool:
         extracted = ExtractedDocument([Section(content)])
         chunks = chunk_document(extracted, size=50, overlap=0, count=len)
-        vectors = FakeEmbeddings().embed([chunk.text for chunk in chunks])
+        vectors = FakeEmbeddings().embed_documents([Passage("a", chunk.text) for chunk in chunks])
         return complete_job(session, job, extracted, chunks, vectors, "fake")
 
     with Session(engine) as session:

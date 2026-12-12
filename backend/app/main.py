@@ -18,7 +18,7 @@ from app.core.middleware import (
 from app.core.storage import FileStorage
 from app.documents.router import UPLOAD_PATH
 from app.documents.router import router as documents_router
-from app.embeddings.openai import build_embedder
+from app.embeddings.factory import build_embedder
 from app.health.router import router as health_router
 from app.knowledge_bases.router import router as knowledge_bases_router
 from app.retrieval.router import router as retrieval_router

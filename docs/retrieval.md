@@ -14,9 +14,14 @@ Question ─► check access ─► check limits ─► embed ─► compare wit
 
 ## Choices
 
-**Embedding model: `text-embedding-3-small`.** It is OpenAI's low-cost embedding model and its 1,536
-dimensions fit pgvector's index types. `text-embedding-3-large` also works, shortened to 1,536
-dimensions. The evaluation stage will show whether it is worth its higher price.
+**Embedding model: `gemini-embedding-2`.** Google offers it free of charge, which suits a project
+with no budget. It accepts an instruction that tells questions and documents apart, and Knowra uses
+the wording Google documents. Vectors are shortened to 1,536 dimensions to fit pgvector's index
+types. In the benchmark Google publishes, that scores about the same as 2,048.
+
+**OpenAI is optional.** Set `EMBEDDING_PROVIDER=openai` to use `text-embedding-3-small`, which is
+paid. Its vectors have the same size, so no migration is needed. To add another service, implement
+`EmbeddingProvider` and choose it in `app/embeddings/factory.py`.
 
 **File names and headings are embedded with each passage.** "Sixteen weeks at full pay" says nothing
 about parental leave unless the title does. The stored passage is unchanged, so quotes stay exact.
@@ -26,8 +31,8 @@ index such as HNSW is faster on very large collections, but it applies filters a
 candidates and can miss results. Add one if measurements show that search is too slow.
 
 **Minimum similarity: 0.2.** Vector search always returns its nearest passages, even for an unrelated
-question, so weak matches are dropped. The value is a cautious starting point that has not been
-tuned yet.
+question, so weak matches are dropped. The value is a placeholder: each model
+has its own scale, and it has not been tuned on real Gemini results yet.
 
 **Room for hybrid search.** Callers depend on the `Retriever` interface. A hybrid version would merge
 these results with PostgreSQL full-text search, which is better at exact codes and names.
@@ -40,14 +45,26 @@ Passages are never fetched first and filtered later.
 ## Cost and privacy
 
 - Each user can make 30 searches a minute and 500 a day. The limits are configurable.
-- Document passages and questions are sent to OpenAI to be embedded.
-- Questions are not logged. OpenAI's error text is not logged either, because it can contain part of
-  the API key.
+- Document passages and questions are sent to the embedding service.
+- **On Gemini's free tier, Google may use that content to improve its products, and people may
+  review it.** Google says not to submit personal or confidential information. Use sample documents,
+  or a paid plan, where Google does not use content this way.
+- Google's terms also require a paid plan to offer an app to users in the European Economic Area,
+  Switzerland or the United Kingdom.
+- Questions are not logged. Neither is the service's own error text, because it can repeat part of
+  the request or the API key.
+
+## Free tier limits
+
+Google limits requests and tokens for each minute, and requests for each day. The numbers depend on
+the account and are shown in Google AI Studio. Passages are sent in small batches, and the worker
+waits when told to. A very long document can still exceed the limits and fail. Searches never wait:
+they report that search is unavailable.
 
 ## Changing the model
 
 Vectors from different models cannot be compared, so search ignores documents indexed with another
-model. Change `EMBEDDING_MODEL`, restart the API and the worker, then run:
+model. Change `EMBEDDING_PROVIDER` or `EMBEDDING_MODEL`, restart the API and the worker, then run:
 
 ```sh
 uv run python -m app.ingestion.reindex

@@ -63,8 +63,9 @@ Results are saved only while the lease is held, so a late worker cannot overwrit
 All times in the queue come from the database clock, so workers whose own clocks differ still agree.
 
 - **Problems with the file**, such as a password or no text, fail at once with a clear reason.
-- **Indexing problems**: an outage or rate limit is retried. A missing or refused API key, or an
-  account with no credit, fails at once because waiting would not help.
+- **Indexing problems**: an outage is retried. If Gemini's limit for each minute is reached, the
+  worker pauses and continues, for up to five minutes a document. A missing or refused API key, or a
+  used-up daily limit or credit, fails at once because waiting would not help.
 - **Unexpected errors** are tried three times, with a growing delay, and then reported.
 
 Users can start a failed document again. Document text is never written to the logs.

@@ -1,6 +1,6 @@
 """Queue every document that was indexed with a different embedding model.
 
-Run after changing EMBEDDING_MODEL: python -m app.ingestion.reindex
+Run after changing EMBEDDING_PROVIDER or EMBEDDING_MODEL: python -m app.ingestion.reindex
 """
 
 from sqlalchemy import select
@@ -10,6 +10,7 @@ import app.models  # noqa: F401
 from app.core.config import get_settings
 from app.core.database import build_engine
 from app.documents.models import Document, DocumentStatus, IngestionJob
+from app.embeddings.factory import build_embedder
 
 
 def queue_outdated(session: Session, model: str) -> int:
@@ -31,6 +32,7 @@ def queue_outdated(session: Session, model: str) -> int:
 
 if __name__ == "__main__":
     settings = get_settings()
+    model = build_embedder(settings).model
     with Session(build_engine(settings)) as session:
-        count = queue_outdated(session, settings.embedding_model)
-    print(f"Queued {count} documents for {settings.embedding_model}.")
+        count = queue_outdated(session, model)
+    print(f"Queued {count} documents for {model}.")

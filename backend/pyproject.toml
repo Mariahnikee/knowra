@@ -8,6 +8,7 @@ dependencies = [
   "argon2-cffi>=23.1",
   "email-validator>=2.2",
   "fastapi>=0.115",
+  "httpx2>=2.0",
   "openai>=1.60",
   "pgvector>=0.3.6",
   "psycopg[binary]>=3.2",
@@ -22,7 +23,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "httpx2>=2.0",
   "mypy>=1.14",
   "pytest>=8.3",
   "reportlab>=4.2",
@@ -38,7 +38,7 @@ pythonpath = ["."]
 addopts = "-ra --strict-markers -m 'not live'"
 markers = [
   "integration: needs the PostgreSQL test database (TEST_DATABASE_URL)",
-  "live: calls the real OpenAI API and costs a little money; run with -m live",
+  "live: calls the real embedding service and uses its quota; run with -m live",
 ]
 
 [tool.ruff]

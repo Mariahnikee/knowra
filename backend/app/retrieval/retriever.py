@@ -60,7 +60,7 @@ class VectorRetriever:
         self._min_similarity = min_similarity
 
     def search(self, session: Session, request: SearchRequest) -> list[RetrievedPassage]:
-        [vector] = self._embedder.embed([request.query])
+        vector = self._embedder.embed_query(request.query)
         distance = Chunk.embedding.cosine_distance(vector)
         query = (
             select(Chunk, Document.filename, (1 - distance).label("similarity"))

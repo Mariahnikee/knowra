@@ -37,10 +37,13 @@ class Settings(BaseSettings):
     chunk_size_tokens: int = Field(default=500, ge=50, le=7000)
     chunk_overlap_tokens: int = Field(default=75, ge=0)
 
-    # Left empty, the app runs but cannot index or search documents.
+    # Only the chosen provider needs a key. Without it, documents cannot be indexed or searched.
+    # After changing the provider or the model, run app.ingestion.reindex.
+    embedding_provider: Literal["gemini", "openai"] = "gemini"
+    # Left empty, the provider's default model is used.
+    embedding_model: str = ""
+    gemini_api_key: SecretStr = SecretStr("")
     openai_api_key: SecretStr = SecretStr("")
-    # Any OpenAI "text-embedding-3" model. After changing it, run app.ingestion.reindex.
-    embedding_model: str = "text-embedding-3-small"
 
     # Passages less similar to the question than this are treated as unrelated.
     search_min_similarity: float = Field(default=0.2, ge=-1, le=1)
