@@ -1,7 +1,8 @@
 import logging
 import uuid
+from typing import Annotated
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from sqlalchemy.exc import IntegrityError
 
 from app.answers.prompt import EarlierTurn
@@ -108,9 +109,21 @@ def ask(
 
 @router.get("/conversations")
 def list_conversations(
-    user: CurrentUser, session: SessionDep, knowledge_base_id: uuid.UUID | None = None
+    user: CurrentUser,
+    session: SessionDep,
+    knowledge_base_id: uuid.UUID | None = None,
+    containing: Annotated[str, Query(max_length=200, pattern=r"^[^\x00]*$")] = "",
+    offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
+    limit: Annotated[int, Query(ge=1, le=repository.MAX_LISTED)] = repository.MAX_LISTED,
 ) -> list[ConversationSummary]:
-    owned = repository.list_owned(session, user.id, knowledge_base_id)
+    owned = repository.list_owned(
+        session,
+        user.id,
+        knowledge_base_id,
+        containing=containing.strip(),
+        offset=offset,
+        limit=limit,
+    )
     return [ConversationSummary.model_validate(item) for item in owned]
 
 

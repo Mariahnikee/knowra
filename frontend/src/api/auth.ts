@@ -25,6 +25,10 @@ export async function setCurrentUser(client: QueryClient, user: User | null) {
   client.removeQueries({ predicate: ({ queryKey }) => queryKey[0] !== CURRENT_USER[0] })
 }
 
+/** Show a change to the same account. */
+export const updateCurrentUser = (client: QueryClient, user: User) =>
+  client.setQueryData(CURRENT_USER, user)
+
 /** The logged-in user, or null when nobody is logged in. */
 export function useCurrentUser() {
   return useQuery({

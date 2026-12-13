@@ -29,6 +29,7 @@ every feature shares.
 | `app/answers` | Prompt, language model, quote checking |
 | `app/conversations` | Questions API and saved history |
 | `app/usage` | Limits for each user on paid actions |
+| `app/overview` | Counts and recent items for the dashboard |
 
 ## Decisions
 
@@ -59,6 +60,10 @@ every hash uses 64 MiB of memory. An unknown email takes as long to reject as a 
 **Sessions** are random 256-bit tokens in an `HttpOnly`, `SameSite=Lax` cookie. The database stores
 only a SHA-256 hash of each token. Unlike a signed token such as a JWT, a session stops working the
 moment the user logs out. Sessions last 14 days by default.
+
+**Account changes.** Changing a password or deleting an account needs the current password, under the
+same attempt limits as a login. A new password ends every other session. Deleting an account removes
+its knowledge bases, documents, stored files, questions and answers.
 
 **Cross-site requests** that change data are refused using the `Sec-Fetch-Site` or `Origin` header,
 in addition to the cookie's `SameSite` rule.

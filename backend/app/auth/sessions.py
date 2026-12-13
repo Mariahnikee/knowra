@@ -47,6 +47,15 @@ def revoke_session(session: Session, token: str) -> None:
     session.execute(delete(UserSession).where(UserSession.token_hash == _hash_token(token)))
 
 
+def revoke_other_sessions(session: Session, user_id: uuid.UUID, token: str) -> None:
+    """Log the user out everywhere except where this token is used."""
+    session.execute(
+        delete(UserSession).where(
+            UserSession.user_id == user_id, UserSession.token_hash != _hash_token(token)
+        )
+    )
+
+
 def set_session_cookie(response: Response, token: str, settings: Settings) -> None:
     response.set_cookie(
         COOKIE_NAME,

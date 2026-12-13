@@ -14,15 +14,11 @@ from app.auth.sessions import (
     revoke_session,
     set_session_cookie,
 )
-from app.auth.throttle import clear_login_attempts, client_key, record_attempt
+from app.auth.throttle import clear_login_attempts, record_attempt, request_client
 from app.core.database import SessionDep
 from app.core.errors import ApiError
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-
-
-def _client(request: Request) -> str:
-    return client_key(request.client.host if request.client else None)
 
 
 @router.post("/signup", status_code=201)
@@ -34,7 +30,7 @@ def sign_up(
     settings: SettingsDep,
     token: SessionToken = None,
 ) -> UserResponse:
-    record_attempt(session, "signup", _client(request), body.email)
+    record_attempt(session, "signup", request_client(request), body.email)
     user = User(
         email=body.email,
         name=body.name,
@@ -62,7 +58,7 @@ def log_in(
     settings: SettingsDep,
     token: SessionToken = None,
 ) -> UserResponse:
-    client = _client(request)
+    client = request_client(request)
     record_attempt(session, "login", client, body.email)
     user = session.scalar(select(User).where(User.email == body.email))
     # Returns the connection to the pool, so slow hashing cannot use them all up.

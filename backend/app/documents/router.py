@@ -98,6 +98,14 @@ async def upload_document(
     return await run_in_threadpool(DocumentResponse.from_document, document)
 
 
+@router.get("/documents")
+def list_all_documents(user: CurrentUser, session: SessionDep) -> list[DocumentResponse]:
+    """Return documents from every knowledge base. The limit for each user keeps this short."""
+    return [
+        DocumentResponse.from_document(item) for item in repository.list_owned(session, user.id)
+    ]
+
+
 @router.get("/documents/{document_id}")
 def get_document(
     document_id: uuid.UUID, user: CurrentUser, session: SessionDep

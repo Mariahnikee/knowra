@@ -16,11 +16,19 @@ export interface KnowledgeBaseInput {
 
 const KNOWLEDGE_BASES = ['knowledge-bases'] as const
 
-export function useKnowledgeBases() {
+export function useKnowledgeBases<T = KnowledgeBase[]>(select?: (items: KnowledgeBase[]) => T) {
   return useQuery({
+    select,
     queryKey: KNOWLEDGE_BASES,
     queryFn: ({ signal }) => apiRequest<KnowledgeBase[]>('/knowledge-bases', { signal }),
   })
+}
+
+const namesById = (items: KnowledgeBase[]) => new Map(items.map(({ id, name }) => [id, name]))
+
+/** Names by ID, or undefined until they have loaded. */
+export function useKnowledgeBaseNames() {
+  return useKnowledgeBases(namesById).data
 }
 
 export function useKnowledgeBase(id: string) {
@@ -46,6 +54,11 @@ export function useDeleteKnowledgeBase(id: string) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: () => apiRequest<void>(`/knowledge-bases/${id}`, { method: 'DELETE' }),
-    onSuccess: () => client.invalidateQueries({ queryKey: KNOWLEDGE_BASES }),
+    onSuccess: () => {
+      // Its documents and conversations are deleted with it.
+      client.removeQueries({ queryKey: ['documents'] })
+      client.removeQueries({ queryKey: ['conversations'] })
+      return client.invalidateQueries({ queryKey: KNOWLEDGE_BASES })
+    },
   })
 }

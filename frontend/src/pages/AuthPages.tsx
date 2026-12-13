@@ -12,7 +12,7 @@ function useDestination() {
   if (typeof state === 'object' && state !== null && 'from' in state) {
     if (typeof state.from === 'string') return state.from
   }
-  return '/knowledge-bases'
+  return '/dashboard'
 }
 
 function readForm(event: FormEvent<HTMLFormElement>) {

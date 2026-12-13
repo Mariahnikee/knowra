@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 
+from fastapi import Request
 from sqlalchemy import ColumnElement, delete, func, select
 from sqlalchemy.orm import Session
 
@@ -41,6 +42,10 @@ def client_key(host: str | None) -> str:
     if isinstance(address, ipaddress.IPv6Address):
         return str(ipaddress.ip_network((address.packed, 64), strict=False))
     return str(address)
+
+
+def request_client(request: Request) -> str:
+    return client_key(request.client.host if request.client else None)
 
 
 def record_attempt(session: Session, kind: Kind, client: str, email: str) -> None:

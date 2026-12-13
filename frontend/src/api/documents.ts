@@ -24,13 +24,14 @@ export interface Passage {
   text: string
 }
 
-const POLL_MS = 2000
+export const POLL_MS = 2000
 
 export const isInProgress = ({ status }: KnowledgeDocument) =>
   status === 'queued' || status === 'processing'
 
 const keys = {
   all: ['documents'] as const,
+  everywhere: ['documents', 'list'] as const,
   list: (kbId: string) => ['documents', 'list', kbId] as const,
   detail: (id: string) => ['documents', 'detail', id] as const,
   passages: (id: string, offset: number) => ['documents', 'passages', id, offset] as const,
@@ -41,6 +42,15 @@ export function useDocuments(kbId: string) {
     queryKey: keys.list(kbId),
     queryFn: ({ signal }) =>
       apiRequest<KnowledgeDocument[]>(`/knowledge-bases/${kbId}/documents`, { signal }),
+    refetchInterval: ({ state }) => (state.data?.some(isInProgress) ? POLL_MS : false),
+  })
+}
+
+/** Documents from every knowledge base. */
+export function useAllDocuments() {
+  return useQuery({
+    queryKey: keys.everywhere,
+    queryFn: ({ signal }) => apiRequest<KnowledgeDocument[]>('/documents', { signal }),
     refetchInterval: ({ state }) => (state.data?.some(isInProgress) ? POLL_MS : false),
   })
 }
@@ -77,7 +87,7 @@ export function useUploadDocument(kbId: string) {
         form,
       })
     },
-    onSuccess: () => client.invalidateQueries({ queryKey: keys.list(kbId) }),
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.everywhere }),
   })
 }
 
@@ -95,7 +105,9 @@ export function useDeleteDocument(document: KnowledgeDocument) {
     mutationFn: () => apiRequest<void>(`/documents/${document.id}`, { method: 'DELETE' }),
     onSuccess: () => {
       client.removeQueries({ queryKey: keys.detail(document.id) })
-      return client.invalidateQueries({ queryKey: keys.list(document.knowledge_base_id) })
+      // Its quotes are gone from saved answers too.
+      void client.invalidateQueries({ queryKey: ['conversations'] })
+      return client.invalidateQueries({ queryKey: keys.everywhere })
     },
   })
 }

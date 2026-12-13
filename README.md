@@ -5,7 +5,8 @@ answers tied to the exact passages that support them.
 
 > **Status: in development.** You can create private knowledge bases and upload PDF, DOCX and TXT
 > files, search them by meaning, and ask questions. Each statement in an answer is shown beside the quote
-> that supports it. Answer quality has **not been measured yet**.
+> that supports it. A dashboard, document library, searchable history and account settings are included.
+> Answer quality has **not been measured yet**.
 
 | Stage | Scope | State |
 |---|---|---|
@@ -14,7 +15,7 @@ answers tied to the exact passages that support them.
 | 3 | Upload, text extraction, chunking, worker | Built |
 | 4 | Embeddings and vector search | Built |
 | 5 | Grounded answers, citations, abstention, history | Built |
-| 6 | Complete interface | Planned |
+| 6 | Complete interface | Built |
 | 7 | RAG evaluation | Planned |
 | 8 | Deployment, full documentation, security review | Planned |
 

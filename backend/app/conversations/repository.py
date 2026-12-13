@@ -16,16 +16,33 @@ MAX_LISTED = 100
 
 
 def list_owned(
-    session: Session, owner_id: uuid.UUID, kb_id: uuid.UUID | None
+    session: Session,
+    owner_id: uuid.UUID,
+    kb_id: uuid.UUID | None = None,
+    *,
+    containing: str = "",
+    offset: int = 0,
+    limit: int = MAX_LISTED,
 ) -> Sequence[Conversation]:
+    """Return the latest first. `containing` looks in every question, not only the title."""
     query = (
         select(Conversation)
         .where(Conversation.owner_id == owner_id)
         .order_by(Conversation.updated_at.desc(), Conversation.id)
-        .limit(MAX_LISTED)
+        .offset(offset)
+        .limit(limit)
     )
     if kb_id is not None:
         query = query.where(Conversation.knowledge_base_id == kb_id)
+    if containing:
+        query = query.where(
+            select(Turn.id)
+            .where(
+                Turn.conversation_id == Conversation.id,
+                Turn.question.icontains(containing, autoescape=True),
+            )
+            .exists()
+        )
     return session.scalars(query).all()
 
 

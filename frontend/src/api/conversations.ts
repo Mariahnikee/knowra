@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiRequest } from './client'
 
 export interface Citation {
@@ -36,6 +36,7 @@ export interface Conversation extends ConversationSummary {
 const keys = {
   lists: ['conversations', 'list'] as const,
   list: (kbId: string) => ['conversations', 'list', kbId] as const,
+  history: (search: string) => ['conversations', 'list', 'history', search] as const,
   detail: (id: string) => ['conversations', 'detail', id] as const,
 }
 
@@ -44,6 +45,23 @@ export function useConversations(kbId: string) {
     queryKey: keys.list(kbId),
     queryFn: ({ signal }) =>
       apiRequest<ConversationSummary[]>(`/conversations?knowledge_base_id=${kbId}`, { signal }),
+  })
+}
+
+const HISTORY_PAGE = 30
+
+/** Conversations from every knowledge base, the latest first. */
+export function useHistory(search: string) {
+  return useInfiniteQuery({
+    queryKey: keys.history(search),
+    queryFn: ({ pageParam, signal }) => {
+      const params = new URLSearchParams({ limit: String(HISTORY_PAGE), offset: String(pageParam) })
+      if (search) params.set('containing', search)
+      return apiRequest<ConversationSummary[]>(`/conversations?${params}`, { signal })
+    },
+    initialPageParam: 0,
+    getNextPageParam: (last, pages) =>
+      last.length < HISTORY_PAGE ? undefined : pages.length * HISTORY_PAGE,
   })
 }
 

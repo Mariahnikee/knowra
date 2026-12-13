@@ -10,13 +10,22 @@ from app.documents.models import Chunk, Document
 
 
 def list_owned(
-    session: Session, owner_id: uuid.UUID, knowledge_base_id: uuid.UUID
+    session: Session,
+    owner_id: uuid.UUID,
+    knowledge_base_id: uuid.UUID | None = None,
+    *,
+    limit: int | None = None,
 ) -> Sequence[Document]:
-    return session.scalars(
+    """Return the newest first, from every knowledge base unless one is given."""
+    query = (
         select(Document)
-        .where(Document.owner_id == owner_id, Document.knowledge_base_id == knowledge_base_id)
+        .where(Document.owner_id == owner_id)
         .order_by(Document.created_at.desc(), Document.id)
-    ).all()
+        .limit(limit)
+    )
+    if knowledge_base_id is not None:
+        query = query.where(Document.knowledge_base_id == knowledge_base_id)
+    return session.scalars(query).all()
 
 
 def count_owned(session: Session, owner_id: uuid.UUID) -> int:

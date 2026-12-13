@@ -6,18 +6,20 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, Sec
 from app.core.fields import ShortText
 
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
+# Length matters more than mixed symbols. The upper limit bounds the hashing work.
+NewPassword = Annotated[SecretStr, Field(min_length=12, max_length=128)]
+GivenPassword = Annotated[SecretStr, Field(min_length=1, max_length=128)]
 
 
 class SignUpRequest(BaseModel):
     name: ShortText
     email: Email
-    # Length matters more than mixed symbols. The upper limit bounds the hashing work.
-    password: SecretStr = Field(min_length=12, max_length=128)
+    password: NewPassword
 
 
 class LogInRequest(BaseModel):
     email: Email
-    password: SecretStr = Field(min_length=1, max_length=128)
+    password: GivenPassword
 
 
 class UserResponse(BaseModel):

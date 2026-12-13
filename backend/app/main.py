@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 
 from app.answers.gemini import build_answer_model
+from app.auth.account import router as account_router
 from app.auth.router import router as auth_router
 from app.conversations.router import router as conversations_router
 from app.core.config import Settings, get_settings
@@ -23,6 +24,7 @@ from app.documents.router import router as documents_router
 from app.embeddings.factory import build_embedder
 from app.health.router import router as health_router
 from app.knowledge_bases.router import router as knowledge_bases_router
+from app.overview.router import router as overview_router
 from app.retrieval.router import router as retrieval_router
 
 
@@ -64,6 +66,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api = APIRouter(prefix="/api")
     api.include_router(health_router)
     api.include_router(auth_router)
+    api.include_router(account_router)
+    api.include_router(overview_router)
     api.include_router(knowledge_bases_router)
     api.include_router(documents_router)
     api.include_router(retrieval_router)
