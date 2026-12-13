@@ -29,7 +29,7 @@ answers tied to the exact passages that support them.
 Copy `.env.example` to `.env`, replace each `change-me`, then:
 
 ```sh
-docker compose up --build --wait web
+docker compose up --build --wait web worker
 ```
 
 Open http://127.0.0.1:8080.
