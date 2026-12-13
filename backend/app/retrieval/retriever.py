@@ -55,9 +55,9 @@ class VectorRetriever:
     knowledge base filters are applied.
     """
 
-    def __init__(self, embedder: EmbeddingProvider, min_similarity: float) -> None:
+    def __init__(self, embedder: EmbeddingProvider, min_similarity: float | None = None) -> None:
         self._embedder = embedder
-        self._min_similarity = min_similarity
+        self._min_similarity = embedder.min_similarity if min_similarity is None else min_similarity
 
     def search(self, session: Session, request: SearchRequest) -> list[RetrievedPassage]:
         vector = self._embedder.embed_query(request.query)

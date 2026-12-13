@@ -13,6 +13,15 @@ MINUTE = timedelta(minutes=1)
 DAY = timedelta(days=1)
 
 
+def daily_limit_reached() -> ApiError:
+    """The AI service's own limit, which everyone who uses this installation shares."""
+    return ApiError(
+        503,
+        "daily_limit_reached",
+        "Knowra has used up its AI allowance for today. Please try again tomorrow.",
+    )
+
+
 def record_usage(
     session: Session, user_id: uuid.UUID, kind: str, *, per_minute: int, per_day: int
 ) -> None:

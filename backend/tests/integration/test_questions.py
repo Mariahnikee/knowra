@@ -249,6 +249,20 @@ def test_failure_is_reported_and_nothing_is_saved(
     assert rows(engine, "conversations") == 0
 
 
+def test_used_up_allowance_says_to_come_back_tomorrow(
+    ada: TestClient, library: tuple[str, str], answers: FakeAnswers, embedder: FakeEmbeddings
+) -> None:
+    answers.error = AnswerError("limit", daily_limit=True)
+    embedder.error = None
+    responses = [ask(ada, library[0])]
+    embedder.error = EmbeddingError("limit", temporary=False, daily_limit=True)
+    responses.append(ada.post(f"/api/knowledge-bases/{library[0]}/search", json={"query": "x"}))
+    for response in responses:
+        assert response.status_code == 503
+        assert response.json()["error"]["code"] == "daily_limit_reached"
+        assert "tomorrow" in response.json()["error"]["message"]
+
+
 def test_questions_are_limited(
     app: FastAPI, ada: TestClient, library: tuple[str, str], answers: FakeAnswers
 ) -> None:

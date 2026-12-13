@@ -46,9 +46,11 @@ A malicious document can still try to bias an answer about its own content.
 
 ## Choices
 
-**Model: `gemini-4-hydrogen`.** It is the current generation's fast model, and free on Gemini's free tier as
-of December 2026. It runs at its "low" thinking level, because finding and quoting a passage needs little
-reasoning. The evaluation will test that choice.
+**Model: `gemini-3.5-flash-lite`.** It is free on Gemini's free tier as of December 2026. The larger
+`gemini-4-hydrogen` is free too, but Google allowed only 20 requests a day, which is too few to use.
+In a trial of 13 different questions, the lighter model cited the right passage whenever there was
+one, and answered in one to four seconds. The evaluation will test this properly. Set `ANSWER_MODEL` to change it. It
+runs at the "low" thinking level, because finding and quoting a passage needs little reasoning.
 
 **`generateContent`, not the newer Interactions API.** The newer one stores requests by default.
 
@@ -57,3 +59,5 @@ the question and once with the previous question added, and keeps the best eight
 avoids an extra model call. The model also sees the last three turns, but may not cite them.
 
 **Limits.** Each user can ask 10 questions a minute and 100 a day. Both are configurable.
+Google's own limits are shared by everyone who uses the installation. When the one for the day is
+used up, Knowra says so and suggests trying again tomorrow.

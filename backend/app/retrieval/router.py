@@ -14,7 +14,7 @@ from app.ingestion.normalize import normalize
 from app.ingestion.types import FileType
 from app.knowledge_bases import repository as knowledge_bases
 from app.retrieval.retriever import SearchRequest, VectorRetriever
-from app.usage.limits import record_usage
+from app.usage.limits import daily_limit_reached, record_usage
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["search"])
@@ -88,6 +88,8 @@ def search(
         )
     except EmbeddingError as exc:
         logger.warning("Search failed: %s", exc)
+        if exc.daily_limit:
+            raise daily_limit_reached() from exc
         raise ApiError(
             503, "search_unavailable", "Search is not available right now. Try again later."
         ) from exc

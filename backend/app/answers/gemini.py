@@ -32,7 +32,7 @@ class GeminiAnswers:
         try:
             reply = post(self._client, f"models/{self.model}:generateContent", body)
         except GeminiError as exc:
-            raise AnswerError(str(exc)) from None
+            raise AnswerError(str(exc), daily_limit=exc.daily_limit) from None
         try:
             candidate = reply["candidates"][0]
             finish = candidate["finishReason"]

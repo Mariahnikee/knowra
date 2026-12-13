@@ -28,6 +28,9 @@ MAX_WAIT_SECONDS = 300.0
 
 
 class GeminiEmbeddings:
+    # In a small trial, the right passage scored 0.64 or more and unrelated ones up to 0.57.
+    min_similarity = 0.55
+
     def __init__(
         self, client: httpx2.Client, model: str, sleep: Callable[[float], None] = time.sleep
     ) -> None:
@@ -50,7 +53,7 @@ class GeminiEmbeddings:
                 except GeminiError as exc:
                     wait = exc.wait_seconds
                     if wait is None or waited + wait > MAX_WAIT_SECONDS:
-                        raise EmbeddingError(str(exc), temporary=exc.temporary) from None
+                        raise _embedding_error(exc) from None
                     logger.info("Waiting %.0f s for Gemini's rate limit", wait)
                     self._sleep(wait)
                     waited += wait
@@ -60,7 +63,7 @@ class GeminiEmbeddings:
         try:
             return self._embed([f"task: search result | query: {query}"])[0]
         except GeminiError as exc:
-            raise EmbeddingError(str(exc), temporary=exc.temporary) from None
+            raise _embedding_error(exc) from None
 
     def _embed(self, texts: list[str]) -> list[list[float]]:
         requests = [
@@ -79,3 +82,7 @@ class GeminiEmbeddings:
         except (KeyError, TypeError):
             vectors = []
         return check_vectors(vectors, len(texts))
+
+
+def _embedding_error(error: GeminiError) -> EmbeddingError:
+    return EmbeddingError(str(error), temporary=error.temporary, daily_limit=error.daily_limit)

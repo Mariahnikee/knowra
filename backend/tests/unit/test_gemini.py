@@ -119,6 +119,7 @@ def test_the_daily_limit_is_not_retried() -> None:
     with pytest.raises(EmbeddingError, match="day") as caught:
         embedder(lambda _: limited(PER_DAY)).embed_documents(passages(1))
     assert not caught.value.temporary
+    assert caught.value.daily_limit
 
 
 @pytest.mark.parametrize(

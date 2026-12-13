@@ -37,6 +37,17 @@ def test_request_separates_rules_from_content_and_offers_no_tools() -> None:
     assert "tools" not in body
 
 
+def test_daily_limit_is_told_apart_from_other_failures() -> None:
+    quota = {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}
+    body = {"error": {"details": [{"violations": [quota]}, {"retryDelay": "65916s"}]}}
+    with pytest.raises(AnswerError) as caught:
+        ask(httpx2.Response(429, json=body))
+    assert caught.value.daily_limit
+    with pytest.raises(AnswerError) as caught:
+        ask(httpx2.Response(429, json={}))
+    assert not caught.value.daily_limit
+
+
 def test_the_models_thoughts_are_left_out() -> None:
     assert ask(reply({"text": "Hmm", "thought": True}, {"text": "{}"})) == "{}"
 

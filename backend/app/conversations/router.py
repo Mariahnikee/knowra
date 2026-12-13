@@ -22,7 +22,7 @@ from app.documents.service import knowledge_base_not_found
 from app.embeddings.provider import EmbedderDep, EmbeddingError
 from app.knowledge_bases import repository as knowledge_bases
 from app.retrieval.retriever import VectorRetriever
-from app.usage.limits import record_usage
+from app.usage.limits import daily_limit_reached, record_usage
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["conversations"])
@@ -75,6 +75,8 @@ def ask(
         )
     except (AnswerError, EmbeddingError) as exc:
         logger.warning("Question failed: %s", exc)
+        if exc.daily_limit:
+            raise daily_limit_reached() from exc
         raise ApiError(
             503, "answer_unavailable", "Knowra could not write an answer right now. Try again soon."
         ) from exc

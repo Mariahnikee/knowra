@@ -8,6 +8,10 @@ from fastapi import Depends, Request
 class AnswerError(Exception):
     """No usable reply. The message is safe to log: it never holds a key or document text."""
 
+    def __init__(self, reason: str, *, daily_limit: bool = False) -> None:
+        super().__init__(reason)
+        self.daily_limit = daily_limit
+
 
 class AnswerModel(Protocol):
     @property

@@ -21,6 +21,9 @@ TIMEOUT_SECONDS = 30.0
 
 
 class OpenAIEmbeddings:
+    # Not tried on real data yet.
+    min_similarity = 0.2
+
     def __init__(self, client: openai.OpenAI, model: str) -> None:
         self._client = client
         self.model = model

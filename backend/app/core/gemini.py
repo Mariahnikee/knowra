@@ -12,11 +12,19 @@ DEFAULT_WAIT_SECONDS = 20.0
 class GeminiError(Exception):
     """A failed request. The message holds only fixed codes, never a key or document text."""
 
-    def __init__(self, reason: str, *, temporary: bool, wait_seconds: float | None = None) -> None:
+    def __init__(
+        self,
+        reason: str,
+        *,
+        temporary: bool,
+        wait_seconds: float | None = None,
+        daily_limit: bool = False,
+    ) -> None:
         super().__init__(reason)
         self.temporary = temporary
         # Set when the limit for each minute was reached.
         self.wait_seconds = wait_seconds
+        self.daily_limit = daily_limit
 
 
 def build_client(api_key: str, timeout_seconds: float) -> httpx2.Client:
@@ -51,7 +59,9 @@ def _error(response: httpx2.Response) -> GeminiError:
         violations = [v for detail in details for v in detail.get("violations", [])]
         if any("PerDay" in str(violation.get("quotaId")) for violation in violations):
             # It resets at midnight Pacific time, so trying again in a minute is pointless.
-            return GeminiError("Gemini's limit for the day was reached", temporary=False)
+            return GeminiError(
+                "Gemini's limit for the day was reached", temporary=False, daily_limit=True
+            )
         delays = [str(detail["retryDelay"]) for detail in details if "retryDelay" in detail]
         wait = _seconds(delays[0]) if delays else DEFAULT_WAIT_SECONDS
         return GeminiError(

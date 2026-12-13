@@ -13,9 +13,10 @@ DIMENSIONS = 1536
 class EmbeddingError(Exception):
     """Embedding failed. The message is safe to log: it never holds a key or document text."""
 
-    def __init__(self, reason: str, *, temporary: bool) -> None:
+    def __init__(self, reason: str, *, temporary: bool, daily_limit: bool = False) -> None:
         super().__init__(reason)
         self.temporary = temporary
+        self.daily_limit = daily_limit
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,11 @@ class EmbeddingProvider(Protocol):
     @property
     def model(self) -> str: ...
 
+    @property
+    def min_similarity(self) -> float:
+        """The similarity below which a passage is treated as unrelated, on this model's scale."""
+        ...
+
     # Separate methods, because some models treat a question and its answer differently.
     def embed_documents(self, passages: Sequence[Passage]) -> list[list[float]]:
         """Return one vector for each passage, in order, or raise EmbeddingError. May be slow."""
@@ -41,6 +47,8 @@ class EmbeddingProvider(Protocol):
 
 class UnconfiguredEmbeddings:
     """Stands in when no API key is set, so everything that needs no embeddings still works."""
+
+    min_similarity = 0.0
 
     def __init__(self, model: str, setting: str) -> None:
         self.model = model

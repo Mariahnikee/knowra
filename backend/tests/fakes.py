@@ -16,6 +16,8 @@ class FakeEmbeddings:
     that it is good. Quality is measured with the real model.
     """
 
+    min_similarity = 0.2
+
     def __init__(self, model: str = "fake") -> None:
         self.model = model
         self.error: EmbeddingError | None = None
