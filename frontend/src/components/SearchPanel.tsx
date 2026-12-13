@@ -11,7 +11,7 @@ export function SearchPanel({ kbId }: { kbId: string }) {
   return (
     <section>
       <h2 className="text-xl font-bold">
-        <label htmlFor="search-query">Search these documents</label>
+        <label htmlFor="search-query">Find a passage</label>
       </h2>
       <form
         role="search"
@@ -36,7 +36,7 @@ export function SearchPanel({ kbId }: { kbId: string }) {
         </Button>
       </form>
       <p id="search-hint" className="mt-2 text-sm text-muted">
-        Describe what you need in your own words. Passages are matched by meaning.
+        See the original text without a written answer. Passages are matched by meaning.
       </p>
 
       <div className="mt-4">

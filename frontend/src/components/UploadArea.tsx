@@ -77,7 +77,8 @@ export function UploadArea({ kbId }: { kbId: string }) {
           {progress ? `Uploading ${progress.current} of ${progress.total}…` : 'Upload documents'}
         </Button>
         <p id={hintId} className="text-muted">
-          Or drop files here. PDF, DOCX or TXT, up to 20 MB each.
+          Or drop files here. PDF, DOCX or TXT, up to 20 MB each. An outside AI service
+          reads them, so don’t upload anything confidential.
         </p>
         <input
           ref={input}

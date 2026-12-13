@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../api/client'
 import {
   PASSAGES_PER_PAGE,
@@ -73,6 +73,12 @@ export function DocumentPage() {
 
 function Passages({ document }: { document: KnowledgeDocument }) {
   const [params, setParams] = useSearchParams()
+  // Passed by the link in an answer, so that no document text ends up in the address.
+  const state: unknown = useLocation().state
+  const quote =
+    typeof state === 'object' && state && 'quote' in state && typeof state.quote === 'string'
+      ? state.quote
+      : null
   // Counted from 1 in the address, for people who read or share it.
   const requested = Number(params.get('passage'))
   const target = Number.isInteger(requested) && requested > 0 ? requested - 1 : null
@@ -113,7 +119,9 @@ function Passages({ document }: { document: KnowledgeDocument }) {
               </span>
               <span>{formatCount(passage.token_count, 'token')}</span>
             </p>
-            <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere">{passage.text}</p>
+            <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere">
+              <PassageText text={passage.text} quote={passage.position === target ? quote : null} />
+            </p>
           </li>
         ))}
       </ol>
@@ -135,5 +143,17 @@ function Passages({ document }: { document: KnowledgeDocument }) {
         </nav>
       )}
     </section>
+  )
+}
+
+function PassageText({ text, quote }: { text: string; quote: string | null }) {
+  const start = quote ? text.indexOf(quote) : -1
+  if (!quote || start < 0) return text
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark className="bg-evidence box-decoration-clone py-0.5 text-ink">{quote}</mark>
+      {text.slice(start + quote.length)}
+    </>
   )
 }

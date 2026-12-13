@@ -3,6 +3,7 @@
 import openai
 
 from app.core.config import Settings
+from app.core.gemini import build_client
 from app.embeddings import gemini
 from app.embeddings import openai as openai_embeddings
 from app.embeddings.provider import EmbeddingProvider, UnconfiguredEmbeddings
@@ -23,4 +24,4 @@ def build_embedder(settings: Settings) -> EmbeddingProvider:
     key = settings.gemini_api_key.get_secret_value().strip()
     if not key:
         return UnconfiguredEmbeddings(model, "GEMINI_API_KEY")
-    return gemini.GeminiEmbeddings(gemini.build_client(key), model)
+    return gemini.GeminiEmbeddings(build_client(key, gemini.TIMEOUT_SECONDS), model)

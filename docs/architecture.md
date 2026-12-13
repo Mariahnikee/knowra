@@ -26,8 +26,9 @@ every feature shares.
 | `app/ingestion` | Text extraction, clean-up, chunking, job queue, worker |
 | `app/embeddings` | Embedding interface, with Gemini and OpenAI versions |
 | `app/retrieval` | Vector search and its API |
+| `app/answers` | Prompt, language model, quote checking |
+| `app/conversations` | Questions API and saved history |
 | `app/usage` | Limits for each user on paid actions |
-| Planned | `generation`, `conversations` |
 
 ## Decisions
 

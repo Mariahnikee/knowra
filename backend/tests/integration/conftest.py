@@ -18,7 +18,7 @@ from app.core.database import build_engine
 from app.core.storage import FileStorage
 from app.ingestion import worker
 from app.main import create_app
-from tests.fakes import FakeEmbeddings
+from tests.fakes import FakeAnswers, FakeEmbeddings
 
 Work = Callable[[], int]
 PASSWORD = "correct horse battery"
@@ -69,6 +69,7 @@ def app(engine: Engine, integration_settings: Settings) -> Iterator[FastAPI]:
         connection.execute(text("TRUNCATE users, auth_attempts CASCADE"))
     application = create_app(integration_settings)
     application.state.embedder = FakeEmbeddings()
+    application.state.answer_model = FakeAnswers()
     yield application
     application.state.engine.dispose()
 
@@ -95,6 +96,12 @@ def sign_up(app: FastAPI) -> SignUp:
 def embedder(app: FastAPI) -> FakeEmbeddings:
     """The embedder shared by the API and the worker."""
     fake: FakeEmbeddings = app.state.embedder
+    return fake
+
+
+@pytest.fixture
+def answers(app: FastAPI) -> FakeAnswers:
+    fake: FakeAnswers = app.state.answer_model
     return fake
 
 

@@ -1,8 +1,11 @@
 import hashlib
+import json
 import math
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
+from app.answers.provider import AnswerError
 from app.embeddings.provider import DIMENSIONS, EmbeddingError, Passage
 
 
@@ -38,3 +41,30 @@ class FakeEmbeddings:
             vector[int.from_bytes(digest[:4]) % DIMENSIONS] += 1.0
         length = math.sqrt(sum(value * value for value in vector)) or 1.0
         return [value / length for value in vector]
+
+
+def claim(text: str, passage: str, quote: str) -> dict[str, Any]:
+    return {"text": text, "quotes": [{"passage": passage, "quote": quote}]}
+
+
+class FakeAnswers:
+    """Stands in for the language model. Tests set what it replies."""
+
+    model = "fake-model"
+
+    def __init__(self) -> None:
+        self.claims: list[dict[str, Any]] = []
+        self.complete = True
+        self.raw: str | None = None
+        self.error: AnswerError | None = None
+        self.prompts: list[dict[str, Any]] = []
+        # Runs while the answer is being written.
+        self.meanwhile: Callable[[], object] | None = None
+
+    def generate(self, instructions: str, prompt: str, schema: dict[str, Any]) -> str:
+        self.prompts.append(json.loads(prompt))
+        if self.meanwhile:
+            self.meanwhile()
+        if self.error:
+            raise self.error
+        return self.raw or json.dumps({"claims": self.claims, "complete": self.complete})

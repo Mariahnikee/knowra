@@ -11,6 +11,7 @@ x-api: &api
     DATABASE_URL: postgresql+psycopg://knowra:${KNOWRA_DB_PASSWORD:?Set KNOWRA_DB_PASSWORD in .env}@db:5432/knowra
     EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-gemini}
     EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+    ANSWER_MODEL: ${ANSWER_MODEL:-gemini-4-hydrogen}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     # Off because this setup is plain HTTP on localhost. Set it to true behind HTTPS.

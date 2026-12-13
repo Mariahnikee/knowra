@@ -5,6 +5,7 @@ from typing import Any
 import httpx2
 import pytest
 
+from app.core.gemini import BASE_URL
 from app.embeddings import gemini
 from app.embeddings.gemini import GeminiEmbeddings
 from app.embeddings.provider import DIMENSIONS, EmbeddingError, Passage
@@ -16,7 +17,7 @@ PER_DAY = "EmbedContentRequestsPerDayPerProjectPerModel-FreeTier"
 
 def embedder(handler: Handler, waits: list[float] | None = None) -> GeminiEmbeddings:
     client = httpx2.Client(
-        base_url=gemini.BASE_URL,
+        base_url=BASE_URL,
         headers={"x-goog-api-key": "g-secret"},
         transport=httpx2.MockTransport(handler),
     )

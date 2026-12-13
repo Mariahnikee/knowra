@@ -5,7 +5,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
+from app.answers.gemini import build_answer_model
 from app.auth.router import router as auth_router
+from app.conversations.router import router as conversations_router
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine
 from app.core.errors import register_error_handlers
@@ -45,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = engine
     app.state.settings = settings
     app.state.embedder = build_embedder(settings)
+    app.state.answer_model = build_answer_model(settings)
     app.state.storage = FileStorage(settings.storage_dir)
 
     # The last one added runs first, so every response gets a request ID.
@@ -64,5 +67,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(knowledge_bases_router)
     api.include_router(documents_router)
     api.include_router(retrieval_router)
+    api.include_router(conversations_router)
     app.include_router(api)
     return app

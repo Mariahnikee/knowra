@@ -25,6 +25,7 @@ function makeDocument(change: Partial<KnowledgeDocument> = {}): KnowledgeDocumen
 }
 
 const base = {
+  'GET /conversations?knowledge_base_id=k1': () => ({ status: 200, body: [] }),
   'GET /auth/me': () => ({ status: 200, body: user }),
   'GET /knowledge-bases/k1': () => ({
     status: 200,
@@ -203,7 +204,7 @@ test('search shows the best passages and opens one in its document', async () =>
     }),
   })
   renderApp('/knowledge-bases/k1')
-  const input = await screen.findByLabelText('Search these documents')
+  const input = await screen.findByLabelText('Find a passage')
 
   await userEvent.type(input, 'zzz{Enter}')
   expect(await screen.findByText('Nothing in these documents matches “zzz”.')).toBeInTheDocument()
@@ -233,11 +234,11 @@ test('search explains an outage, and is hidden until a document is ready', async
     },
   })
   renderApp('/knowledge-bases/k1')
-  await userEvent.type(await screen.findByLabelText('Search these documents'), 'leave{Enter}')
+  await userEvent.type(await screen.findByLabelText('Find a passage'), 'leave{Enter}')
   expect(await screen.findByRole('alert')).toHaveTextContent('Search is not available right now.')
 
   await userEvent.click(screen.getByRole('button', { name: 'Delete policy.pdf' }))
   await userEvent.click(screen.getByRole('button', { name: 'Delete document' }))
   expect(await screen.findByText('No documents yet')).toBeInTheDocument()
-  expect(screen.queryByLabelText('Search these documents')).not.toBeInTheDocument()
+  expect(screen.queryByLabelText('Find a passage')).not.toBeInTheDocument()
 })

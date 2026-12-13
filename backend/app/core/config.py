@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
     openai_api_key: SecretStr = SecretStr("")
 
+    # Writes the answers. It uses GEMINI_API_KEY.
+    answer_model: str = "gemini-4-hydrogen"
+    questions_per_minute: int = Field(default=10, ge=1)
+    questions_per_day: int = Field(default=100, ge=1)
+
     # Passages less similar to the question than this are treated as unrelated.
     search_min_similarity: float = Field(default=0.2, ge=-1, le=1)
     searches_per_minute: int = Field(default=30, ge=1)

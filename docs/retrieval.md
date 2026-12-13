@@ -20,7 +20,7 @@ the wording Google documents. Vectors are shortened to 1,536 dimensions to fit p
 types. In the benchmark Google publishes, that scores about the same as 2,048.
 
 **OpenAI is optional.** Set `EMBEDDING_PROVIDER=openai` to use `text-embedding-3-small`, which is
-paid. Its vectors have the same size, so no migration is needed. To add another service, implement
+paid. Answers still use Gemini. Its vectors have the same size, so no migration is needed. To add another service, implement
 `EmbeddingProvider` and choose it in `app/embeddings/factory.py`.
 
 **File names and headings are embedded with each passage.** "Sixteen weeks at full pay" says nothing

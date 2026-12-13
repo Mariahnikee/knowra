@@ -8,12 +8,12 @@ export function HomePage() {
             Answers you can trace to the page
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">
-            Knowra will answer questions about your business documents and show the passage behind each
-            answer. When your documents don’t cover something, it will say so.
+            Knowra answers questions about your business documents and shows the passage behind each
+            statement. When your documents don’t cover something, it says so.
           </p>
           <p className="mt-6 max-w-[34rem] border-t border-line pt-5">
-            Knowra is in development. You can upload documents and search them now. Written
-            answers are not open yet.
+            Knowra is in development. You can upload documents and ask questions about
+            them now.
           </p>
         </section>
         <SourceExample />

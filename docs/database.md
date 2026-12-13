@@ -9,6 +9,11 @@ erDiagram
     users ||--o{ knowledge_bases : "owns"
     users ||--o{ usage_events : "is limited by"
     knowledge_bases ||--o{ documents : "contains"
+    knowledge_bases ||--o{ conversations : "is asked in"
+    conversations ||--o{ turns : "has"
+    turns ||--o{ answer_claims : "is answered by"
+    answer_claims ||--o{ answer_citations : "is supported by"
+    documents ||--o{ answer_citations : "is quoted in"
     documents ||--o{ document_sections : "has text in"
     documents ||--o{ chunks : "is split into"
     documents ||--o| ingestion_jobs : "waits in"
@@ -75,6 +80,39 @@ erDiagram
         text text
         vector embedding "1,536 dimensions"
     }
+    conversations {
+        uuid id PK
+        uuid knowledge_base_id FK
+        uuid owner_id FK
+        varchar title "the first question"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    turns {
+        uuid id PK
+        uuid conversation_id FK
+        int position
+        text question
+        bool complete
+        varchar model
+        timestamptz created_at
+    }
+    answer_claims {
+        uuid id PK
+        uuid turn_id FK
+        int position
+        text text
+    }
+    answer_citations {
+        uuid id PK
+        uuid claim_id FK
+        uuid document_id FK
+        int position
+        text quote "copied from the document"
+        int passage_position
+        int page
+        varchar heading
+    }
     usage_events {
         bigint id PK
         uuid user_id FK
@@ -98,6 +136,9 @@ erDiagram
 
 - Deleting a user deletes their sessions and knowledge bases. Deleting a knowledge base deletes its
   documents and passages. The API also removes the stored files.
+- Deleting a document deletes its quotes from saved answers. The statements stay in the history, shown
+  without a source.
+- A turn without claims means that no answer was found.
 - `documents` and `chunks` repeat `owner_id` so that searches can filter by owner in one table.
   Composite foreign keys make the database refuse a row whose owner differs from its parent's.
 - Offsets count characters in the document's full text, which is its sections joined by a blank

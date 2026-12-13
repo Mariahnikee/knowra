@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../api/client'
 import {
   useDeleteDocument,
@@ -8,9 +8,11 @@ import {
   type KnowledgeDocument,
 } from '../api/documents'
 import { useKnowledgeBase } from '../api/knowledgeBases'
+import { AskForm } from '../components/AskForm'
 import { Button } from '../components/Button'
 import { ConfirmDelete } from '../components/ConfirmDelete'
 import { DocumentStatus } from '../components/DocumentStatus'
+import { EarlierQuestions } from '../components/EarlierQuestions'
 import { formatCount, formatDate, formatSize } from '../components/format'
 import { SearchPanel } from '../components/SearchPanel'
 import { LoadError } from '../components/LoadError'
@@ -19,6 +21,7 @@ import { NotFoundPage } from './NotFoundPage'
 
 export function KnowledgeBasePage() {
   const { kbId = '' } = useParams()
+  const navigate = useNavigate()
   const knowledgeBase = useKnowledgeBase(kbId)
   const documents = useDocuments(kbId)
   const [deleting, setDeleting] = useState<KnowledgeDocument | null>(null)
@@ -58,15 +61,22 @@ export function KnowledgeBasePage() {
       </h1>
       {description && <p className="mt-2 max-w-[38rem] text-muted wrap-anywhere">{description}</p>}
 
-      <div className="mt-8">
-        <UploadArea kbId={kbId} />
-      </div>
-
       {documents.data?.some(({ status }) => status === 'ready') && (
-        <div className="mt-10">
-          <SearchPanel key={kbId} kbId={kbId} />
+        <div className="mt-8 space-y-10">
+          <AskForm
+            key={kbId}
+            kbId={kbId}
+            label="Ask a question about these documents"
+            onAnswered={(turn) => void navigate(`/conversations/${turn.conversation_id}`)}
+          />
+          <EarlierQuestions kbId={kbId} />
+          <SearchPanel key={`search-${kbId}`} kbId={kbId} />
         </div>
       )}
+
+      <div className="mt-10">
+        <UploadArea kbId={kbId} />
+      </div>
 
       {documents.isPending && <p className="mt-10 text-muted">Loading documents…</p>}
       {documents.error && !documents.data && (
@@ -168,7 +178,7 @@ function DeleteDocument({ document, onClose, onDeleted }: DeleteDocumentProps) {
   return (
     <ConfirmDelete
       name={document.filename}
-      warning="The file and everything read from it are deleted. This can’t be undone."
+      warning="The file and everything read from it are deleted, including its quotes in earlier answers. This can’t be undone."
       action="Delete document"
       error={remove.error}
       pending={remove.isPending}

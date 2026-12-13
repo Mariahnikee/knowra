@@ -24,4 +24,5 @@ Frontend (from `frontend`): `npm run lint`, `npm test`, `npm run build`
 7. Do not ship controls that do nothing, or text that claims unbuilt features work.
 8. The `evidence` colour marks supporting passages only.
 9. Parse uploaded files only through `app.ingestion.extract`, which isolates the parser.
-10. Update the README status table when a stage changes.
+10. Show only quotes that passed `app.answers.citations.check`. Give the language model no tools.
+11. Update the README status table when a stage changes.
