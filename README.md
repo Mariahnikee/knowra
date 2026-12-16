@@ -6,7 +6,9 @@ answers tied to the exact passages that support them.
 > **Status: in development.** You can create private knowledge bases and upload PDF, DOCX and TXT
 > files, search them by meaning, and ask questions. Each statement in an answer is shown beside the quote
 > that supports it. A dashboard, document library, searchable history and account settings are included.
-> Answer quality has **not been measured yet**.
+> On a small test of 44 questions over 9 invented documents, every answerable question was answered
+> with a correct citation and every unanswerable one was declined. The test is easier than real use;
+> see [the evaluation](docs/evaluation.md) for the method and its limits.
 
 | Stage | Scope | State |
 |---|---|---|
@@ -16,7 +18,7 @@ answers tied to the exact passages that support them.
 | 4 | Embeddings and vector search | Built |
 | 5 | Grounded answers, citations, abstention, history | Built |
 | 6 | Complete interface | Built |
-| 7 | RAG evaluation | Planned |
+| 7 | RAG evaluation | Built |
 | 8 | Deployment, full documentation, security review | Planned |
 
 ## Stack
@@ -81,6 +83,7 @@ Open http://localhost:5173. API documentation is at http://127.0.0.1:8000/api/do
 - [Document ingestion](docs/ingestion.md)
 - [Search](docs/retrieval.md)
 - [Answers and citations](docs/answers.md)
+- [Evaluation and results](docs/evaluation.md)
 - [Database schema](docs/database.md)
 - [Testing](docs/testing.md)
 - [Guide for coding agents](AGENTS.md)

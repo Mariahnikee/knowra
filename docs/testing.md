@@ -20,6 +20,8 @@ uv run ruff check . && uv run mypy
   prove that filtering and ranking work, not that results are good.
 - **Live tests** call the configured service, use a little of its quota and need its API key:
   `uv run pytest -m live`
+- **The evaluation** measures answer quality with real models. It is not a test that passes or
+  fails; see [evaluation.md](evaluation.md).
 
 ## Frontend
 

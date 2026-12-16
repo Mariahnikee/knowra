@@ -1,0 +1,4225 @@
+{
+ "config": {
+  "embedding_model": "gemini-embedding-2",
+  "chunk_size": 100,
+  "overlap": 15,
+  "cut_off": 0.55,
+  "passages_in_corpus": 71,
+  "date": "2026-12-16"
+ },
+ "cases": {
+  "leave-days": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.7147,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6864,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6801,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6664,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6576,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.6527,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.6526,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.6481,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "training-budget": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 12,
+     "similarity": 0.7608,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.7272,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.7268,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6577,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6459,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 8,
+     "similarity": 0.6433,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6414,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6389,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "forklift-speed": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.8004,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.7431,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.7025,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6894,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.6717,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6454,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6409,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6387,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "voucher-agent": {
+   "passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.8562,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7248,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.6517,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 12,
+     "similarity": 0.6494,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6451,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6365,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6314,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6295,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "oak-price": {
+   "passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.7911,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.7199,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6744,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6693,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6687,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6615,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6464,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.644,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "camera-video": {
+   "passages": [
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.7501,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6406,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6349,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6325,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6302,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6231,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6225,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.6225,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Information security policy.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "sales-2025": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.7073,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.704,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6984,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6916,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.687,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 7,
+     "position": 15,
+     "similarity": 0.682,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6671,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6584,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "table-late": {
+   "passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.8163,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6816,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6692,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6577,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6489,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6398,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6333,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6301,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-bereavement": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.7404,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.6565,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6552,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6432,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.6337,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6334,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 6,
+     "similarity": 0.6319,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6302,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-resign": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 7,
+     "position": 14,
+     "similarity": 0.7295,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.6925,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6599,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6535,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6315,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6309,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6221,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.6204,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-phishing": {
+   "passages": [
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6454,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.633,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.6289,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.5998,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5944,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.5807,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.5736,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.5732,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-sofa": {
+   "passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7193,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7145,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6784,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6654,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6652,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6606,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6373,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6236,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-damp-wood": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.7614,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.6943,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6335,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.616,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6031,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6022,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 5,
+     "position": 8,
+     "similarity": 0.5988,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5966,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "reworded-rude": {
+   "passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.7551,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.6853,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6503,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6445,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6316,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6245,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6151,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6105,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "multi-carry-over": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.7472,
+     "evidence": [
+      0,
+      1
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7298,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.7049,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6786,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.6733,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 12,
+     "similarity": 0.6664,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6651,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.6637,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0,
+      1
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "multi-compare-leave": {
+   "passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7491,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7291,
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6825,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6746,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6602,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6547,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6422,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6376,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "multi-remote": {
+   "passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7901,
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 8,
+     "similarity": 0.7446,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.713,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7044,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7043,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.7034,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6477,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6395,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "multi-moisture": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.7863,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.7468,
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.7427,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.7115,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6994,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6968,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6963,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6927,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "multi-oakline-late": {
+   "passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.8071,
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.8015,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.7414,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.7198,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.7194,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7029,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.6985,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6846,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": [
+      1
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "follow-part-time": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.7459,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.6883,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6853,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.685,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6726,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.6695,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 8,
+     "similarity": 0.6675,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.6666,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "follow-ash": {
+   "passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.8203,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.7106,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6981,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6755,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6746,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6593,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.657,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6547,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "follow-london": {
+   "passages": [
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.8352,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.8291,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7576,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7523,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.719,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.7076,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.7052,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7017,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "follow-error-phone": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.7384,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.7033,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6942,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6657,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.6609,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6512,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6475,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6447,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    }
+   ]
+  },
+  "version-meals-now": {
+   "passages": [
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7812,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7551,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7392,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6893,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6808,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6737,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6619,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.647,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "version-claim-deadline": {
+   "passages": [
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7665,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7562,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7526,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7418,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.7327,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7276,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6976,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6914,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "version-old-hotel": {
+   "passages": [
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.8408,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7938,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7349,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7055,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.7035,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7018,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6973,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.696,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "language-german": {
+   "passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7021,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6798,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6654,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6281,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6266,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6128,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.5844,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.5762,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "language-french": {
+   "passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7095,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6814,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6567,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6547,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6313,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6271,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6085,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6084,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": []
+  },
+  "code-e317": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.7252,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.705,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.6123,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.5846,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.5802,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.5699,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.5674,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5546,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "code-label": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6535,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6331,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.6024,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.5996,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.5955,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 5,
+     "position": 8,
+     "similarity": 0.5925,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "partial-bristol": {
+   "passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6791,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6278,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6096,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.5935,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.5905,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.5903,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.5876,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5827,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "partial-warranty": {
+   "passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 3,
+     "similarity": 0.7632,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7221,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6636,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.65,
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6353,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6039,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 7,
+     "position": 15,
+     "similarity": 0.6038,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6037,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "partial-dpo": {
+   "passages": [
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6934,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6799,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6326,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6303,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.6094,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6066,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.6054,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.605,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Information security policy.pdf",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "none-ceo-pay": {
+   "passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6574,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.6268,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6175,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6152,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6128,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6083,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6061,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6008,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "none-pension": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.645,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6373,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.622,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6183,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.6142,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 11,
+     "similarity": 0.6136,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 7,
+     "position": 14,
+     "similarity": 0.6087,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6082,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "none-dogs": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 8,
+     "similarity": 0.69,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.6566,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6389,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6367,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6296,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.6278,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 6,
+     "similarity": 0.6255,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6214,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    }
+   ]
+  },
+  "none-four-day": {
+   "passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6405,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 3,
+     "position": 7,
+     "similarity": 0.6404,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6324,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6178,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.617,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 13,
+     "similarity": 0.6139,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 8,
+     "similarity": 0.6117,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6071,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "none-profit-2023": {
+   "passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7254,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7055,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6258,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6134,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6002,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.5978,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.5958,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.5929,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "none-walnut": {
+   "passages": [
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.7522,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.6953,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6936,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.6809,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6789,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.663,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.6621,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.6584,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "none-code-e999": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 5,
+     "similarity": 0.7059,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.7002,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 3,
+     "position": 4,
+     "similarity": 0.5943,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.5846,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 7,
+     "similarity": 0.5789,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 5,
+     "position": 8,
+     "similarity": 0.5714,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.5656,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5636,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "none-general": {
+   "passages": [
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.54,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 0,
+     "similarity": 0.5395,
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "page": 2,
+     "position": 2,
+     "similarity": 0.5374,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.5372,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 1,
+     "similarity": 0.5352,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.5351,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5289,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.5282,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Supplier agreement Oakline Timber.pdf",
+     "evidence": []
+    }
+   ]
+  },
+  "none-france": {
+   "passages": [
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 3,
+     "similarity": 0.7056,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.6944,
+     "evidence": []
+    },
+    {
+     "document": "Germany addendum 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6939,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 2,
+     "similarity": 0.6872,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 5,
+     "position": 10,
+     "similarity": 0.6476,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 4,
+     "position": 9,
+     "similarity": 0.6452,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 1,
+     "position": 0,
+     "similarity": 0.6419,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 2,
+     "position": 4,
+     "similarity": 0.6377,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Germany addendum 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "trap-no-limit": {
+   "passages": [
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7939,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 1,
+     "similarity": 0.7716,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2024.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.7576,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 5,
+     "similarity": 0.7126,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.7103,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6853,
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.68,
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "page": 6,
+     "position": 12,
+     "similarity": 0.6736,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Expenses policy 2024.docx",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Expenses policy 2026.docx",
+     "evidence": []
+    }
+   ]
+  },
+  "trap-report": {
+   "passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6659,
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 6,
+     "similarity": 0.6429,
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.6423,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 0,
+     "similarity": 0.6422,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 4,
+     "similarity": 0.6246,
+     "evidence": []
+    },
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "page": null,
+     "position": 3,
+     "similarity": 0.6205,
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "page": 4,
+     "position": 6,
+     "similarity": 0.618,
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "page": null,
+     "position": 2,
+     "similarity": 0.6105,
+     "evidence": []
+    }
+   ],
+   "other_accounts": 0,
+   "keyword_passages": [
+    {
+     "document": "Board meeting notes March 2026.txt",
+     "evidence": [
+      0
+     ]
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Employee handbook 2026.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Returns and warranty policy.txt",
+     "evidence": []
+    },
+    {
+     "document": "Customer support playbook.docx",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Information security policy.pdf",
+     "evidence": []
+    },
+    {
+     "document": "Warehouse manual.pdf",
+     "evidence": []
+    }
+   ]
+  }
+ }
+}

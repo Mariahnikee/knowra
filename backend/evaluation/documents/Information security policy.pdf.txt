@@ -1,0 +1,39 @@
+Harlow Pine information security policy. Version 5, March 2026. Owner: Tomasz Zielinski, head of IT.
+
+This policy protects our customers, our colleagues and our business. It applies to everyone who uses Harlow Pine systems, including contractors.
+
+Reporting problems
+
+Report a lost or stolen device to the IT service desk within two hours, on extension 7700 or on 0113 496 0770 from outside. The service desk is open day and night. We can then lock the device and erase it from a distance. You will not be punished for reporting a mistake quickly.
+
+Report suspicious emails with the button "Report phishing" in your mail program. Do not forward them to colleagues. If you have already opened a link or an attachment, phone the service desk at once.
+=== page ===
+Passwords and sign-in
+
+Use a different password for every system. Passwords must have at least 14 characters. We do not ask you to change them regularly, but you must change a password at once if someone else may know it. Store passwords only in the company password manager, Keystone.
+
+A second factor is needed for email, the finance app and all access from outside the office. Use the authenticator app. Codes by text message are no longer accepted.
+
+Nobody from IT will ever ask for your password. Lock your screen whenever you leave your desk. It locks by itself after five minutes.
+=== page ===
+Devices and software
+
+Only devices managed by IT may be used for company data. Private phones may be used for email and calendar if the company app is installed. Private laptops may not be used.
+
+Install software only from the company app store. Ask the service desk if you need something that is not there. A request is normally answered within three working days.
+
+USB sticks are blocked on all company laptops. If you must hand over files in this way, the service desk can lend you an encrypted stick for up to seven days.
+
+Updates are installed every Wednesday evening. Leave your laptop switched on and connected to power on that day.
+=== page ===
+Handling information
+
+We use three classes of information. Public information may be shared with anyone. Internal information may be shared with colleagues only. Confidential information may be shared only with people who need it for their work, and must be encrypted when it is sent outside the company.
+
+Customer data, salaries, supplier prices and unpublished designs are confidential.
+
+Keep customer orders for seven years because of tax law. Delete applications from people we did not hire after six months. Video from shop cameras is deleted after 21 days.
+
+Do not put confidential information into public AI tools. The assistant approved by IT may be used for internal information.
+
+If customer data may have been lost or seen by others, tell the data protection officer, Amara Osei, at once. The law gives us 72 hours to report a serious case to the authority.

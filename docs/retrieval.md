@@ -34,8 +34,10 @@ candidates and can miss results. Add one if measurements show that search is too
 an unrelated question, so weak matches are dropped. Every model has its own scale, so each provider
 sets its own default. In a trial of 11 questions on four short documents, the right passage scored
 0.64 to 0.77, and the best unrelated one 0.50 to 0.57. The cut-off is set low on purpose: a weak
-passage that gets through can still be judged by the answer model, but a missing one cannot. The
-evaluation will test it on more data.
+passage that gets through can still be judged by the answer model, but a missing one cannot. In the
+[evaluation](evaluation.md) it kept every evidence passage but stopped only 1 of 9 unanswerable
+questions: near misses scored as high as real matches (up to 0.72), so declining them is the answer
+model's job.
 
 **Room for hybrid search.** Callers depend on the `Retriever` interface. A hybrid version would merge
 these results with PostgreSQL full-text search, which is better at exact codes and names.

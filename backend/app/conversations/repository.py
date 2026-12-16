@@ -114,6 +114,19 @@ def add_turn(
 
 
 def _citation(session: Session, position: int, citation: Citation) -> AnswerCitation:
+    page, heading = citation_location(session, citation)
+    return AnswerCitation(
+        document_id=citation.passage.document_id,
+        position=position,
+        quote=citation.quote,
+        passage_position=citation.passage.position,
+        page=page,
+        heading=heading,
+    )
+
+
+def citation_location(session: Session, citation: Citation) -> tuple[int | None, str | None]:
+    """The page and heading of a quote."""
     # A passage can cross pages. The section that holds the quote's first character is exact.
     section = session.execute(
         select(DocumentSection.page, DocumentSection.heading)
@@ -124,11 +137,4 @@ def _citation(session: Session, position: int, citation: Citation) -> AnswerCita
         .order_by(DocumentSection.start_offset.desc())
         .limit(1)
     ).one_or_none()
-    return AnswerCitation(
-        document_id=citation.passage.document_id,
-        position=position,
-        quote=citation.quote,
-        passage_position=citation.passage.position,
-        page=section.page if section else None,
-        heading=section.heading if section else None,
-    )
+    return (section.page, section.heading) if section else (None, None)

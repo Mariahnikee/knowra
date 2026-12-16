@@ -79,7 +79,8 @@ export function HomePage() {
             them, so use sample files and nothing confidential.
           </Fact>
           <Fact term="Stage">
-            Knowra is a portfolio project in development. Its accuracy has not been measured yet.
+            Knowra is a portfolio project in development. On a small test of 44 questions over
+            invented documents, every answer cited the right passage. Real documents are harder.
           </Fact>
         </dl>
       </section>

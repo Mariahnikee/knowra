@@ -1,0 +1,45 @@
+Harlow Pine warehouse manual, Wakefield. Edition 12.
+
+Safety first
+
+Everyone in the warehouse wears safety shoes and a high-visibility vest. Helmets are needed in aisles 1 to 6, where goods are stored above four metres. Visitors sign in at gate B and must be accompanied at all times.
+
+Only people with a valid forklift licence may drive a forklift. The speed limit is 8 kilometres an hour inside the building. Check brakes, horn and forks before every shift and note the result in the log book.
+
+The meeting point in case of fire is the car park at gate C. Never use the goods lift during an alarm. A fire drill takes place every March and September.
+=== page ===
+Receiving goods
+
+Lorries arrive at docks 1 to 4 between 6:00 and 14:00. Compare the delivery with the order on the scanner. Count every box, and open one box in ten to check the contents. Put damaged goods in the red zone and take at least two photos.
+
+Wood must have a moisture level between 8 and 12 percent. Measure three boards from every pallet. Refuse the pallet if any board is above 14 percent. If a board is between 12 and 14 percent, store the pallet in the drying room for five days and measure it again.
+
+Book goods into the system on the same day. The label shows the aisle, the shelf and the level, for example 04-17-C.
+=== page ===
+Picking and packing
+
+Orders received before 13:00 are sent on the same day. The scanner shows the shortest route. Scan each item when you take it from the shelf. If the shelf is empty, press "Short" and tell the shift leader.
+
+Wrap table tops in two layers of cardboard and protect the corners with foam. A parcel may weigh up to 25 kilograms. Heavier items go on a pallet. Two people are needed to lift anything above 30 kilograms.
+
+Glass always travels upright and carries the orange sticker "Glas / Glass". Put the delivery note in the clear pocket on the long side of the box.
+=== page ===
+Scanner error codes
+
+E-104: The battery is low. Put the scanner in the charger for at least 20 minutes and use a spare one.
+
+E-210: There is no connection to the wireless network. Go to the charging station and wait one minute. If the message stays, restart the scanner by holding the yellow key for ten seconds.
+
+E-317: The barcode is not known. Type in the number below the barcode. If that fails, put the item in the blue zone and tell the stock team.
+
+E-371: The item is locked because of a quality problem. Do not send it. Put it in the red zone and phone quality control on extension 7342.
+
+E-450: The order was changed by the customer after picking started. Return all items to the shelf and start again.
+=== page ===
+Shifts and stock checks
+
+The early shift runs from 6:00 to 14:00 and the late shift from 14:00 to 22:00. There is no night shift, except in the four weeks before Christmas. Each shift has a paid break of 20 minutes and an unpaid break of 30 minutes.
+
+Every week we count one tenth of all shelves. The full stock check takes place on the last weekend of January. During the full stock check no orders are sent.
+
+If the count differs from the system by more than two percent, a second person counts again. The stock team corrects the system only after the second count.

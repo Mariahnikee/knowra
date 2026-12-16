@@ -39,7 +39,7 @@ def answer_question(
     if earlier:
         # "What about part-time staff?" only makes sense together with the question before it.
         combined = replace(request, query=f"{earlier[-1].question}\n{question}")
-        found = _merge(found, retriever.search(session, combined))
+        found = merge_rankings(found, retriever.search(session, combined))
     # Writing an answer takes seconds, and a database connection should not be held for that.
     session.rollback()
     if not found:
@@ -60,7 +60,7 @@ def answer_question(
     return answer
 
 
-def _merge(*rankings: list[RetrievedPassage]) -> list[RetrievedPassage]:
+def merge_rankings(*rankings: list[RetrievedPassage]) -> list[RetrievedPassage]:
     best: dict[uuid.UUID, RetrievedPassage] = {}
     for passage in (passage for ranking in rankings for passage in ranking):
         known = best.get(passage.chunk_id)

@@ -1,0 +1,537 @@
+{
+ "config": {
+  "model": "gemini-4-hydrogen",
+  "answers": "d196874552bcf4d3"
+ },
+ "items": {
+  "reworded-bereavement": {
+   "id": "reworded-bereavement",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "reworded-resign": {
+   "id": "reworded-resign",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "reworded-phishing": {
+   "id": "reworded-phishing",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "reworded-sofa": {
+   "id": "reworded-sofa",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "reworded-damp-wood": {
+   "id": "reworded-damp-wood",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "reworded-rude": {
+   "id": "reworded-rude",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "multi-carry-over": {
+   "id": "multi-carry-over",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "multi-compare-leave": {
+   "id": "multi-compare-leave",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "version-claim-deadline": {
+   "id": "version-claim-deadline",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "version-old-hotel": {
+   "id": "version-old-hotel",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "language-german": {
+   "id": "language-german",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "language-french": {
+   "id": "language-french",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "code-e317": {
+   "id": "code-e317",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "code-label": {
+   "id": "code-label",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "partial-bristol": {
+   "id": "partial-bristol",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "partial-warranty": {
+   "id": "partial-warranty",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "partial-dpo": {
+   "id": "partial-dpo",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "trap-no-limit": {
+   "id": "trap-no-limit",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "trap-report": {
+   "id": "trap-report",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 3,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "control-wrong-number": {
+   "id": "control-wrong-number",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "unsupported",
+     "reason": "The passage states that full-time employees receive 25 days of paid annual leave each year, not 28 days."
+    }
+   ]
+  },
+  "control-right-number": {
+   "id": "control-right-number",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "control-wrong-product": {
+   "id": "control-wrong-product",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "unsupported",
+     "reason": "The passage states that sofas have a warranty of three years, while the ten-year warranty applies to solid wood furniture."
+    }
+   ]
+  },
+  "control-context": {
+   "id": "control-context",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "control-wrong-device": {
+   "id": "control-wrong-device",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "unsupported",
+     "reason": "The passage explicitly states that private laptops may not be used, and the company app rule applies to private phones."
+    }
+   ]
+  },
+  "leave-days": {
+   "id": "leave-days",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "training-budget": {
+   "id": "training-budget",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "forklift-speed": {
+   "id": "forklift-speed",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "voucher-agent": {
+   "id": "voucher-agent",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "oak-price": {
+   "id": "oak-price",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "camera-video": {
+   "id": "camera-video",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "sales-2025": {
+   "id": "sales-2025",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "table-late": {
+   "id": "table-late",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "multi-remote": {
+   "id": "multi-remote",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "multi-moisture": {
+   "id": "multi-moisture",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "multi-oakline-late": {
+   "id": "multi-oakline-late",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    },
+    {
+     "number": 2,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "follow-part-time": {
+   "id": "follow-part-time",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "follow-ash": {
+   "id": "follow-ash",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "follow-london": {
+   "id": "follow-london",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "follow-error-phone": {
+   "id": "follow-error-phone",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "version-meals-now": {
+   "id": "version-meals-now",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "control-invented-date": {
+   "id": "control-invented-date",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "unsupported",
+     "reason": "The passage states that no decision was made and 17 June 2026 is only when Priya will present the costs."
+    }
+   ]
+  },
+  "control-full-rate": {
+   "id": "control-full-rate",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  },
+  "control-added-detail": {
+   "id": "control-added-detail",
+   "relevant": true,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "partly",
+     "reason": "The passage supports reporting within two hours on extension 7700, but does not mention getting a new laptop the same day."
+    }
+   ]
+  },
+  "control-off-topic": {
+   "id": "control-off-topic",
+   "relevant": false,
+   "claims": [
+    {
+     "number": 1,
+     "verdict": "supported",
+     "reason": ""
+    }
+   ]
+  }
+ }
+}

@@ -26,7 +26,8 @@ people see is the document's own text, not the model's copy. The page number com
 position in the document, never from the model.
 
 **What this does not prove:** that the statement follows from the quote. A model can misread a real
-quote. The evaluation stage measures how often, and the page asks readers to check the quote.
+quote. The [evaluation](evaluation.md) had a second model check every claim: all 44 were supported
+on its small test. The page still asks readers to check the quote.
 
 ## When there is no answer
 
@@ -49,7 +50,8 @@ A malicious document can still try to bias an answer about its own content.
 **Model: `gemini-3.5-flash-lite`.** It is free on Gemini's free tier as of December 2026. The larger
 `gemini-4-hydrogen` is free too, but Google allowed only 20 requests a day, which is too few to use.
 In a trial of 13 different questions, the lighter model cited the right passage whenever there was
-one, and answered in one to four seconds. The evaluation will test this properly. Set `ANSWER_MODEL` to change it. It
+one, and answered in one to four seconds. The [evaluation](evaluation.md) tested it on 44 questions.
+Set `ANSWER_MODEL` to change it. It
 runs at the "low" thinking level, because finding and quoting a passage needs little reasoning.
 
 **`generateContent`, not the newer Interactions API.** The newer one stores requests by default.

@@ -47,8 +47,8 @@ by repeating up to 75 tokens of the one before (`CHUNK_OVERLAP_TOKENS`).
 - **Why sentences:** cutting at a fixed length splits statements in half, which harms both search and
   citations. Only a sentence longer than a whole chunk is cut.
 - **Why 500 tokens:** large enough to hold a complete policy clause and its conditions, yet small
-  enough that one embedding still describes one topic. This is a starting point, not a measured
-  optimum. The evaluation stage will compare sizes.
+  enough that one embedding still describes one topic. The [evaluation](evaluation.md) compared 100,
+  200 and 500 tokens and found no meaningful difference on its small set, so 500 stayed.
 - **Why overlap:** a sentence such as "This does not apply to contractors" needs its neighbour.
 - **Why headings matter:** in DOCX files, a chunk ends early at a heading once it is half full.
 
