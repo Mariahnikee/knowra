@@ -8,8 +8,12 @@ Browser ──► React app ──► /api ──► FastAPI ──► PostgreSQ
                                       └────────► Private files ◄──────────┘
 ```
 
-The browser uses one origin: Vite proxies `/api` in development and nginx does in Docker. This
-avoids CORS and lets the session cookie stay `SameSite`.
+The browser uses one origin: Vite proxies `/api` in development, nginx does in Docker, and Netlify
+does on free hosting. This avoids CORS and lets the session cookie stay `SameSite`.
+
+On free hosting the worker runs as a thread inside the API and files are stored in PostgreSQL,
+because the host offers no separate worker and no lasting disk. Both are settings, so the code is the
+same everywhere. [deployment.md](deployment.md) explains the differences.
 
 ## Backend
 
@@ -28,7 +32,7 @@ every feature shares.
 | `app/retrieval` | Vector search and its API |
 | `app/answers` | Prompt, language model, quote checking |
 | `app/conversations` | Questions API and saved history |
-| `app/usage` | Limits for each user on paid actions |
+| `app/usage` | Limits on paid actions, for each user and shared by all |
 | `app/overview` | Counts and recent items for the dashboard |
 
 ## Decisions
@@ -36,11 +40,13 @@ every feature shares.
 **Synchronous SQLAlchemy.** FastAPI runs these routes in a thread pool. The ingestion worker is
 batch work, so both share one simple database layer.
 
-**The application is not a database administrator.** Enabling pgvector needs a superuser, so
-`docker/setup-db.sql` does it once. The application role owns only its own databases.
+**The application is not a database administrator.** In Docker, enabling pgvector needs a
+superuser, so `docker/setup-db.sql` does it once and the application role owns only its own
+databases. On Neon, the database owner may enable pgvector, so the first migration does it.
 
-**Migrations run separately from the API.** Starting several API processes cannot race to change the
-schema.
+**Migrations run before the API starts.** In Docker they are a separate step, so several API
+processes cannot race to change the schema. On free hosting there is one process, which migrates
+and then starts.
 
 **One error format.** Every failure returns `{"error": {"code", "message", "request_id"}}`. Messages
 never include rejected input, connection details or stack traces. The request ID links a user's

@@ -23,12 +23,30 @@ def daily_limit_reached() -> ApiError:
 
 
 def record_usage(
-    session: Session, user_id: uuid.UUID, kind: str, *, per_minute: int, per_day: int
+    session: Session,
+    user_id: uuid.UUID,
+    kind: str,
+    *,
+    per_minute: int,
+    per_day: int,
+    all_users_per_day: int | None = None,
 ) -> None:
-    """Record one use and commit, or raise 429 if the user has reached a limit."""
+    """Record one use and commit.
+
+    Raises 429 if the user has reached a limit, or 503 if everyone together has used up the shared
+    daily limit.
+    """
+    now = datetime.now(UTC)
+    if all_users_per_day is not None:
+        # One at a time for everyone, so the shared count is exact. Only demos set this limit.
+        session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(kind, 2))))
+        used_by_all = session.scalar(
+            select(func.count()).where(UsageEvent.kind == kind, UsageEvent.created_at > now - DAY)
+        )
+        if (used_by_all or 0) >= all_users_per_day:
+            raise daily_limit_reached()
     # One at a time for each user, so parallel requests cannot slip past the count.
     session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(str(user_id), 1))))
-    now = datetime.now(UTC)
     mine = (UsageEvent.user_id == user_id, UsageEvent.kind == kind)
     for allowed, window in ((per_minute, MINUTE), (per_day, DAY)):
         used, oldest = session.execute(

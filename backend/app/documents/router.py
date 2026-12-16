@@ -1,10 +1,11 @@
 import re
 import uuid
 from typing import Annotated, Any
+from urllib.parse import quote
 
 from fastapi import APIRouter, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 from starlette.datastructures import UploadFile
 
@@ -126,20 +127,30 @@ def list_passages(
     return PassagePage(total=total, items=[PassageResponse.model_validate(c) for c in chunks])
 
 
-@router.get("/documents/{document_id}/file", response_class=FileResponse)
+def content_disposition(filename: str) -> str:
+    """An attachment header that keeps any file name intact, the way browsers expect it."""
+    fallback = re.sub(r"[^A-Za-z0-9 ._()-]", "_", filename)
+    return f"attachment; filename=\"{fallback}\"; filename*=utf-8''{quote(filename)}"
+
+
+@router.get("/documents/{document_id}/file", response_class=Response)
 def download_document(
     document_id: uuid.UUID, user: CurrentUser, session: SessionDep, storage: StorageDep
-) -> FileResponse:
+) -> Response:
     document = _document_or_404(session, user.id, document_id)
-    path = storage.path(document.storage_key)
-    if not path.is_file():
+    # The connection is not needed while the file is read.
+    session.commit()
+    data = storage.read(document.storage_key)
+    if data is None:
         raise ApiError(404, "file_missing", "The original file is no longer available.")
     # Always a download of plain bytes, so a hostile file never runs as a page on this site.
-    return FileResponse(
-        path,
+    return Response(
+        data,
         media_type="application/octet-stream",
-        filename=document.filename,
-        headers={"Content-Security-Policy": "sandbox"},
+        headers={
+            "Content-Disposition": content_disposition(document.filename),
+            "Content-Security-Policy": "sandbox",
+        },
     )
 
 

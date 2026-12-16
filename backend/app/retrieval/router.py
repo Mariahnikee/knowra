@@ -73,6 +73,7 @@ def search(
         "search",
         per_minute=settings.searches_per_minute,
         per_day=settings.searches_per_day,
+        all_users_per_day=settings.searches_per_day_all_users,
     )
     request = SearchRequest(
         owner_id=user.id,

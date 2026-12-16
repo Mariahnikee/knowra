@@ -23,17 +23,26 @@ from app.ingestion.types import (
 )
 
 MAX_CHARACTERS = 5_000_000
-MAX_MEMORY_BYTES = 1024 * 1024 * 1024
+DEFAULT_MEMORY_MB = 1024
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 # Windows needs these to start a process at all.
 PASSED_THROUGH = ("SYSTEMROOT", "TEMP", "TMP")
 
 
-def extract(path: Path, file_type: FileType, timeout_seconds: float) -> ExtractedDocument:
+def extract(
+    path: Path, file_type: FileType, timeout_seconds: float, memory_mb: int = DEFAULT_MEMORY_MB
+) -> ExtractedDocument:
     env = {name: os.environ[name] for name in PASSED_THROUGH if name in os.environ}
     try:
         result = subprocess.run(  # noqa: S603  # fixed program; the path is ours, not the user's
-            [sys.executable, "-m", "app.ingestion.extract", file_type.value, str(path)],
+            [
+                sys.executable,
+                "-m",
+                "app.ingestion.extract",
+                file_type.value,
+                str(path),
+                str(memory_mb),
+            ],
             cwd=BACKEND_ROOT,
             env=env,
             stdin=subprocess.DEVNULL,
@@ -72,19 +81,20 @@ def extract_and_clean(path: Path, file_type: FileType) -> ExtractedDocument:
     return ExtractedDocument(sections, raw.page_count)
 
 
-def _limit_memory() -> None:
+def _limit_memory(megabytes: int) -> None:
     if sys.platform != "win32":
         import resource
 
-        resource.setrlimit(resource.RLIMIT_AS, (MAX_MEMORY_BYTES, MAX_MEMORY_BYTES))
+        limit = megabytes * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
 
 
 def main() -> None:
     # Keep the real output for the result, in case a library prints something.
     output, sys.stdout = sys.stdout, sys.stderr
-    _limit_memory()
+    file_type, path, megabytes = FileType(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+    _limit_memory(megabytes)
     payload: dict[str, object]
-    file_type, path = FileType(sys.argv[1]), Path(sys.argv[2])
     try:
         document = extract_and_clean(path, file_type)
         payload = {

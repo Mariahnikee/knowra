@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { apiRequest } from './client'
+import { apiRequest, isServerStarting, STARTING_RETRIES, STARTING_RETRY_MS } from './client'
 
 export interface Readiness {
   status: 'ready'
@@ -11,6 +11,7 @@ export function useReadiness() {
   return useQuery({
     queryKey: ['health', 'ready'],
     queryFn: ({ signal }) => apiRequest<Readiness>('/health/ready', { signal }),
-    retry: false,
+    retry: (failures, error) => isServerStarting(error) && failures < STARTING_RETRIES,
+    retryDelay: STARTING_RETRY_MS,
   })
 }

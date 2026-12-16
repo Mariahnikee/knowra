@@ -19,7 +19,7 @@ answers tied to the exact passages that support them.
 | 5 | Grounded answers, citations, abstention, history | Built |
 | 6 | Complete interface | Built |
 | 7 | RAG evaluation | Built |
-| 8 | Deployment, full documentation, security review | Planned |
+| 8 | Deployment, full documentation, security review | In progress |
 
 ## Stack
 
@@ -36,6 +36,12 @@ docker compose up --build --wait web worker
 ```
 
 Open http://127.0.0.1:8080.
+
+## Host it for free
+
+Netlify serves the website, Render runs the API and Neon holds the database, all on free plans.
+[`netlify.toml`](netlify.toml) and [`render.yaml`](render.yaml) hold the settings, and
+[docs/deployment.md](docs/deployment.md) has the steps.
 
 ## Run for development
 
@@ -84,6 +90,8 @@ Open http://localhost:5173. API documentation is at http://127.0.0.1:8000/api/do
 - [Search](docs/retrieval.md)
 - [Answers and citations](docs/answers.md)
 - [Evaluation and results](docs/evaluation.md)
+- [Deployment](docs/deployment.md)
+- [Security review](docs/security.md)
 - [Database schema](docs/database.md)
 - [Testing](docs/testing.md)
 - [Guide for coding agents](AGENTS.md)

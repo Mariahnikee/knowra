@@ -12,7 +12,7 @@ import app.models  # noqa: F401  # relationships between tables need every model
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine
 from app.core.logging import configure_logging
-from app.core.storage import FileStorage
+from app.core.storage import Storage, build_storage
 from app.embeddings.factory import build_embedder
 from app.embeddings.provider import EmbeddingError, EmbeddingProvider, Passage
 from app.ingestion.chunking import Chunk, chunk_document
@@ -28,7 +28,7 @@ DATABASE_RETRY_SECONDS = 5.0
 
 
 def process_next(
-    engine: Engine, storage: FileStorage, settings: Settings, embedder: EmbeddingProvider
+    engine: Engine, storage: Storage, settings: Settings, embedder: EmbeddingProvider
 ) -> bool:
     """Process one job. Returns False when the queue is empty."""
     with Session(engine, expire_on_commit=False) as session:
@@ -61,15 +61,20 @@ def passage_to_embed(filename: str, chunk: Chunk) -> Passage:
 
 def _process(
     session: Session,
-    storage: FileStorage,
+    storage: Storage,
     settings: Settings,
     embedder: EmbeddingProvider,
     job: ClaimedJob,
 ) -> None:
-    path = storage.path(job.storage_key)
-    if not path.is_file():
-        raise FileNotFoundError(f"Stored file is missing key={job.storage_key}")
-    extracted = extract(path, job.file_type, settings.extraction_timeout_seconds)
+    with storage.local_copy(job.storage_key) as path:
+        if path is None:
+            raise FileNotFoundError(f"Stored file is missing key={job.storage_key}")
+        extracted = extract(
+            path,
+            job.file_type,
+            settings.extraction_timeout_seconds,
+            settings.extraction_memory_mb,
+        )
     chunks = chunk_document(
         extracted, size=settings.chunk_size_tokens, overlap=settings.chunk_overlap_tokens
     )
@@ -82,16 +87,14 @@ def _process(
         logger.info("Result discarded, job no longer held document=%s", job.document_id)
 
 
-def main() -> None:
-    settings = get_settings()
-    configure_logging(settings.log_level)
-    engine = build_engine(settings)
-    storage = FileStorage(settings.storage_dir)
-    embedder = build_embedder(settings)
-    stop = Event()
-    for name in (signal.SIGINT, signal.SIGTERM):
-        signal.signal(name, lambda *_: stop.set())
-
+def run(
+    engine: Engine,
+    storage: Storage,
+    settings: Settings,
+    embedder: EmbeddingProvider,
+    stop: Event,
+) -> None:
+    """Process jobs until stop is set."""
     logger.info("Worker started")
     while not stop.is_set():
         try:
@@ -100,8 +103,22 @@ def main() -> None:
         except SQLAlchemyError as exc:
             logger.warning("Database problem, trying again: %s", type(exc).__name__)
             stop.wait(DATABASE_RETRY_SECONDS)
-    engine.dispose()
+        except Exception:
+            # Inside the API, a crash would end processing silently while the site stays up.
+            logger.exception("Worker loop failed, trying again")
+            stop.wait(DATABASE_RETRY_SECONDS)
     logger.info("Worker stopped")
+
+
+def main() -> None:
+    settings = get_settings()
+    configure_logging(settings.log_level)
+    engine = build_engine(settings)
+    stop = Event()
+    for name in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(name, lambda *_: stop.set())
+    run(engine, build_storage(settings, engine), settings, build_embedder(settings), stop)
+    engine.dispose()
 
 
 if __name__ == "__main__":

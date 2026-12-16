@@ -22,7 +22,6 @@ DEFAULT_MODEL = "gemini-embedding-2"
 # Small, so that one request never uses up the free tier's allowance for a minute.
 MAX_BATCH_TEXTS = 20
 MAX_BATCH_TOKENS = 10_000
-TIMEOUT_SECONDS = 30.0
 # The total pause for one document. It must stay well inside the worker's 10-minute lease.
 MAX_WAIT_SECONDS = 300.0
 

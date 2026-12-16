@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router'
 import { AccountNav } from './AccountNav'
 import { SystemStatus } from './SystemStatus'
+import { WakeNotice } from './WakeNotice'
 
 export function SiteLayout() {
   return (
@@ -24,6 +25,7 @@ export function SiteLayout() {
         </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 outline-none">
+        <WakeNotice />
         <Outlet />
       </main>
       <footer className="border-t border-line bg-sheet">

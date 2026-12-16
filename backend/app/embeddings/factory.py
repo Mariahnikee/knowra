@@ -24,4 +24,4 @@ def build_embedder(settings: Settings) -> EmbeddingProvider:
     key = settings.gemini_api_key.get_secret_value().strip()
     if not key:
         return UnconfiguredEmbeddings(model, "GEMINI_API_KEY")
-    return gemini.GeminiEmbeddings(build_client(key, gemini.TIMEOUT_SECONDS), model)
+    return gemini.GeminiEmbeddings(build_client(key, settings.embedding_timeout_seconds), model)

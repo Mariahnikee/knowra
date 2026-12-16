@@ -26,6 +26,23 @@ test('a failed status check can be retried', async () => {
   expect(await screen.findByText(/vector search are running/)).toBeInTheDocument()
 })
 
+test('a sleeping server is waited for, then the page carries on', async () => {
+  let checks = 0
+  fakeApi({
+    'GET /health/ready': () =>
+      checks++ === 0
+        ? { status: 504, body: '<html>Gateway timeout</html>' }
+        : { status: 200, body: { status: 'ready' } },
+  })
+  renderApp('/')
+  expect(await screen.findByText('Starting the server…')).toBeInTheDocument()
+  expect(
+    await screen.findByText(/vector search are running/, {}, { timeout: 10_000 }),
+  ).toBeInTheDocument()
+  expect(screen.queryByText('Starting the server…')).not.toBeInTheDocument()
+  expect(screen.queryByText(/Service unavailable/)).not.toBeInTheDocument()
+})
+
 test('unknown addresses show a way back', async () => {
   fakeApi({})
   renderApp('/nope')

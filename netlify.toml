@@ -1,0 +1,38 @@
+# Netlify hosts the website and passes /api requests to the API on Render, so the browser sees one
+# site and the login cookie works without cross-site settings. See docs/deployment.md.
+
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Replace knowra-api.onrender.com with your Render address if Render gave you a different one.
+[[redirects]]
+  from = "/api/*"
+  to = "https://knowra-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Every other address is a page of the single-page app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# The same headers the Docker setup sends (docker/nginx.conf).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    Cache-Control = "no-cache"
+
+# Built file names contain a content hash, so they can be cached for good.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

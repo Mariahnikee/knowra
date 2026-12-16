@@ -132,6 +132,11 @@ erDiagram
         varchar email
         timestamptz created_at
     }
+    stored_files {
+        varchar key PK "documents.storage_key"
+        bytea data
+        timestamptz created_at
+    }
 ```
 
 - Deleting a user deletes their sessions and knowledge bases. Deleting a knowledge base deletes its
@@ -145,3 +150,6 @@ erDiagram
   line. Each chunk's text is exactly that range, so any quote can be traced to its page.
 - `auth_attempts` has no link to `users`, because attempts can name accounts that do not exist. Rows
   older than an hour are removed as new attempts arrive.
+- `stored_files` holds uploaded files only when `STORAGE_BACKEND=database`, for hosts without a
+  lasting disk. Like a file on disk, a row is linked to its document by key alone and is removed by
+  the API after the document is deleted.

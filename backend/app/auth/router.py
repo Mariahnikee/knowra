@@ -14,7 +14,12 @@ from app.auth.sessions import (
     revoke_session,
     set_session_cookie,
 )
-from app.auth.throttle import clear_login_attempts, record_attempt, request_client
+from app.auth.throttle import (
+    check_signups_today,
+    clear_login_attempts,
+    record_attempt,
+    request_client,
+)
 from app.core.database import SessionDep
 from app.core.errors import ApiError
 
@@ -31,6 +36,8 @@ def sign_up(
     token: SessionToken = None,
 ) -> UserResponse:
     record_attempt(session, "signup", request_client(request), body.email)
+    if settings.signups_per_day_all_users is not None:
+        check_signups_today(session, settings.signups_per_day_all_users)
     user = User(
         email=body.email,
         name=body.name,

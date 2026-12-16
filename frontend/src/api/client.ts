@@ -39,6 +39,18 @@ interface RequestOptions {
   signal?: AbortSignal
 }
 
+/**
+ * True for the errors seen while a sleeping server starts: no connection, or a proxy that gave up
+ * waiting (502, 504). The free host stops the API after a quiet spell and needs about a minute.
+ */
+export function isServerStarting(error: unknown): boolean {
+  return error instanceof ApiError && [0, 502, 504].includes(error.status)
+}
+
+/** About 75 seconds of waiting, longer than a free server takes to start. */
+export const STARTING_RETRIES = 25
+export const STARTING_RETRY_MS = 3_000
+
 function isErrorBody(body: unknown): body is ErrorBody {
   if (typeof body !== 'object' || body === null || !('error' in body)) return false
   const { error } = body

@@ -9,7 +9,7 @@ from fastapi import Request
 from sqlalchemy import ColumnElement, delete, func, select
 from sqlalchemy.orm import Session
 
-from app.auth.models import AuthAttempt
+from app.auth.models import AuthAttempt, User
 from app.core.errors import ApiError
 
 Kind = Literal["login", "signup"]
@@ -45,7 +45,31 @@ def client_key(host: str | None) -> str:
 
 
 def request_client(request: Request) -> str:
+    """The visitor's address, grouped as client_key describes.
+
+    Behind a proxy, every connection comes from the proxy, so the address is read from the header
+    that the proxy sets, when one is configured. Only set it when every request passes the proxy.
+    """
+    header = request.app.state.settings.client_ip_header
+    if header:
+        forwarded = request.headers.get(header, "").split(",")[0].strip()
+        if forwarded:
+            return client_key(forwarded)
     return client_key(request.client.host if request.client else None)
+
+
+def check_signups_today(session: Session, allowed: int) -> None:
+    """Raise 503 once the shared number of new accounts for the last day is used up."""
+    session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended("signup", 3))))
+    made = session.scalar(
+        select(func.count()).where(User.created_at > func.now() - timedelta(days=1))
+    )
+    if (made or 0) >= allowed:
+        raise ApiError(
+            503,
+            "signups_closed",
+            "Knowra has reached its number of new accounts for today. Please try again tomorrow.",
+        )
 
 
 def record_attempt(session: Session, kind: Kind, client: str, email: str) -> None:

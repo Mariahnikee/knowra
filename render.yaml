@@ -1,0 +1,61 @@
+# Render Blueprint for the Knowra API on the free plan. See docs/deployment.md.
+# Values marked sync: false are typed into Render's dashboard and never stored here.
+services:
+  - type: web
+    name: knowra-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/api.Dockerfile
+    dockerContext: .
+    # The free plan has no separate step for migrations, so they run before the API starts.
+    dockerCommand: >-
+      sh -c "alembic upgrade head &&
+      exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT --no-access-log"
+    healthCheckPath: /api/health/live
+    autoDeploy: false
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Neon's free database sleeps and takes a few seconds to wake.
+      - key: DATABASE_CONNECT_TIMEOUT_SECONDS
+        value: "15"
+      # The free plan wipes its disk and offers no separate worker.
+      - key: STORAGE_BACKEND
+        value: database
+      - key: RUN_WORKER_IN_API
+        value: "true"
+      # 512 MB in all: keep reading one file well below that.
+      - key: EXTRACTION_MEMORY_MB
+        value: "450"
+      - key: MAX_UPLOAD_BYTES
+        value: "5242880"
+      - key: MAX_DOCUMENTS_PER_USER
+        value: "20"
+      - key: MAX_KNOWLEDGE_BASES_PER_USER
+        value: "5"
+      # Each password check uses 64 MiB.
+      - key: PASSWORD_HASH_SLOTS
+        value: "2"
+      # Netlify gives up on a request after 26 seconds.
+      - key: EMBEDDING_TIMEOUT_SECONDS
+        value: "8"
+      - key: ANSWER_TIMEOUT_SECONDS
+        value: "15"
+      # Keeps a public demo inside Gemini's free daily allowance.
+      - key: QUESTIONS_PER_DAY
+        value: "30"
+      - key: QUESTIONS_PER_DAY_ALL_USERS
+        value: "200"
+      - key: SEARCHES_PER_DAY
+        value: "60"
+      - key: SEARCHES_PER_DAY_ALL_USERS
+        value: "300"
+      - key: SIGNUPS_PER_DAY_ALL_USERS
+        value: "30"
+      # Netlify puts the visitor's address here. Without it, every visitor shares one address.
+      - key: CLIENT_IP_HEADER
+        value: x-nf-client-connection-ip

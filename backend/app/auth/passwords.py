@@ -10,6 +10,13 @@ _hasher = PasswordHasher()
 # Each hash uses 64 MiB on purpose. Without a cap, a burst of logins could exhaust memory.
 _slots = BoundedSemaphore(4)
 
+
+def limit_concurrent_hashes(slots: int) -> None:
+    """Set how many hashes may run at once, from the settings when the app starts."""
+    global _slots
+    _slots = BoundedSemaphore(slots)
+
+
 # Checked when an email is unknown, so response times do not reveal who has an account.
 _DUMMY_HASH = _hasher.hash("no account uses this password")
 

@@ -63,6 +63,7 @@ def ask(
         "question",
         per_minute=settings.questions_per_minute,
         per_day=settings.questions_per_day,
+        all_users_per_day=settings.questions_per_day_all_users,
     )
     try:
         answer = answer_question(

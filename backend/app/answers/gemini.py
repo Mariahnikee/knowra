@@ -8,9 +8,6 @@ from app.answers.provider import AnswerError, AnswerModel, UnconfiguredAnswers
 from app.core.config import Settings
 from app.core.gemini import GeminiError, build_client, post
 
-# With the searches before it, shorter than nginx waits, so the API can explain a timeout itself.
-TIMEOUT_SECONDS = 50.0
-
 
 class GeminiAnswers:
     def __init__(self, client: httpx2.Client, model: str) -> None:
@@ -49,4 +46,4 @@ def build_answer_model(settings: Settings) -> AnswerModel:
     key = settings.gemini_api_key.get_secret_value().strip()
     if not key:
         return UnconfiguredAnswers(settings.answer_model)
-    return GeminiAnswers(build_client(key, TIMEOUT_SECONDS), settings.answer_model)
+    return GeminiAnswers(build_client(key, settings.answer_timeout_seconds), settings.answer_model)

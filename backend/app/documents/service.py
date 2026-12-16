@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import ApiError
-from app.core.storage import FileStorage, FileTooLargeError
+from app.core.storage import FileTooLargeError, Storage
 from app.documents import repository
 from app.documents.models import Document, IngestionJob
 from app.documents.uploads import clean_filename, detect_file_type
@@ -21,7 +21,7 @@ def knowledge_base_not_found() -> ApiError:
 
 def store_upload(
     session: Session,
-    storage: FileStorage,
+    storage: Storage,
     settings: Settings,
     *,
     owner_id: uuid.UUID,
