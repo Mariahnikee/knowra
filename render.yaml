@@ -5,6 +5,8 @@ services:
     name: knowra-api
     runtime: docker
     plan: free
+    # Same area as the Neon database (AWS US East 1), so each query stays short.
+    region: virginia
     dockerfilePath: ./docker/api.Dockerfile
     dockerContext: .
     # The free plan has no separate step for migrations, so they run before the API starts.
