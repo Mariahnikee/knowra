@@ -66,10 +66,10 @@ The API creates the tables and enables pgvector itself when it starts.
 2. Paste `DATABASE_URL` and `GEMINI_API_KEY` when asked. They are stored by Render, not in the
    repository.
 3. Apply, and wait for the first deploy (several minutes: it builds the Docker image).
-4. Open `https://knowra-api.onrender.com/api/health/ready`. It should show `"status":"ready"`.
+4. Open `https://<your service>.onrender.com/api/health/ready` (this project's is `knowra-api-gaqm.onrender.com`). It should show `"status":"ready"`.
 
-If the name `knowra-api` was taken, Render gives the service another address. Put that address in
-[`netlify.toml`](../netlify.toml) in place of `knowra-api.onrender.com`, and push the change.
+Render adds a few letters to the address when the name is already taken, as it did here. Put the
+address Render shows in [`netlify.toml`](../netlify.toml), and push the change before setting up Netlify.
 
 **3. Website on Netlify**
 

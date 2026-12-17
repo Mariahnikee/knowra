@@ -18,8 +18,10 @@ COPY --from=build /srv/tiktoken /srv/tiktoken
 COPY backend/alembic.ini ./
 COPY backend/migrations migrations
 COPY backend/app app
+COPY docker/api-start.sh /srv/api-start.sh
+RUN chmod 755 /srv/api-start.sh
 ENV PATH=/srv/backend/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     TIKTOKEN_CACHE_DIR=/srv/tiktoken STORAGE_DIR=/srv/storage
 USER knowra
 EXPOSE 8000
-CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+CMD ["/srv/api-start.sh"]

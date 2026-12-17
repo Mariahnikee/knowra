@@ -9,10 +9,10 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Replace knowra-api.onrender.com with your Render address if Render gave you a different one.
+# Render's address for the knowra-api service. If you deploy your own copy, put your Render address here.
 [[redirects]]
   from = "/api/*"
-  to = "https://knowra-api.onrender.com/api/:splat"
+  to = "https://knowra-api-gaqm.onrender.com/api/:splat"
   status = 200
   force = true
 

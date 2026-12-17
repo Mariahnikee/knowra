@@ -9,15 +9,14 @@ services:
     region: virginia
     dockerfilePath: ./docker/api.Dockerfile
     dockerContext: .
-    # The free plan has no separate step for migrations, so they run before the API starts.
-    dockerCommand: >-
-      sh -c "alembic upgrade head &&
-      exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT --no-access-log"
     healthCheckPath: /api/health/live
     autoDeploy: false
     envVars:
       - key: ENVIRONMENT
         value: production
+      # The free plan has no separate step for migrations, so they run before the API starts.
+      - key: MIGRATE_ON_START
+        value: "true"
       - key: DATABASE_URL
         sync: false
       - key: GEMINI_API_KEY
